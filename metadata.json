@@ -1,0 +1,6 @@
+{
+  "name": "寶可夢生態圖鑑資料庫",
+  "description": "收錄第一至第九世代代表性寶可夢的繁體中文單頁式靜態圖鑑資料庫，提供屬性相剋計算、種族值對比與隊伍分析功能。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

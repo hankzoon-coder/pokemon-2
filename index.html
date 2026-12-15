@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>寶可夢生態圖鑑資料庫</title>
+    <meta
+      name="description"
+      content="收錄第一至第九世代代表性寶可夢的繁體中文單頁式靜態圖鑑資料庫，提供屬性相剋計算、種族值對比與隊伍分析功能。"
+    />
+    <meta property="og:title" content="寶可夢生態圖鑑資料庫" />
+    <meta
+      property="og:description"
+      content="收錄第一至第九世代代表性寶可夢的繁體中文單頁式靜態圖鑑資料庫，提供屬性相剋計算、種族值對比與隊伍分析功能。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./images/items/poke-ball.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#/pokedex" class="brand-wordmark">寶可夢生態圖鑑</a>
+
+        <nav class="main-nav" aria-label="主要導覽">
+          <a href="#/pokedex" class="nav-link is-active" data-route="pokedex">圖鑑總覽</a>
+          <a href="#/types" class="nav-link" data-route="types">屬性相剋</a>
+          <a href="#/compare" class="nav-link" data-route="compare">能力對比</a>
+          <a href="#/favorites" class="nav-link" data-route="favorites">收藏與隊伍</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" id="random-explore-btn" class="primary-cta">隨機探索</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <!-- 視圖一：圖鑑總覽 -->
+      <section id="view-pokedex" class="spa-view is-active" aria-labelledby="pokedex-heading">
+        <div class="editorial-hero">
+          <div class="hero-text-col">
+            <p class="hero-kicker">
+              <span>全世代生態檔案</span>
+              <span aria-hidden="true">·</span>
+              <span>第一至第九世代</span>
+              <span aria-hidden="true">·</span>
+              <span>繁體中文圖鑑</span>
+            </p>
+            <h1 id="pokedex-heading" class="hero-title">寶可夢自然生態圖鑑資料庫</h1>
+            <p class="hero-subtitle">
+              收錄關都至帕底亞九大地區代表性寶可夢的完整種族值、進化脈絡、雙屬性抗性與生態記述，支援離線靜態瀏覽與跨世代檢索。
+            </p>
+          </div>
+          <div class="hero-utility-col">
+            <div class="hero-metrics" aria-label="資料庫統計">
+              <div class="metric-item">
+                <span class="metric-value" id="metric-total-count">125</span>
+                <span class="metric-label">收錄物種</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">9</span>
+                <span class="metric-label">探索地區</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">18</span>
+                <span class="metric-label">屬性系統</span>
+              </div>
+            </div>
+            <div class="workspace-controls">
+              <button type="button" id="theme-toggle-btn" class="utility-btn" aria-pressed="false">
+                深色主題
+              </button>
+              <button type="button" id="reset-filters-top-btn" class="utility-btn">
+                重設篩選
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-panel" aria-label="搜尋與篩選工具列">
+          <div class="search-sort-row">
+            <div class="search-box">
+              <label for="search-input" class="sr-only">搜尋寶可夢名稱、編號或特性</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                class="search-input"
+                placeholder="搜尋中文名、英文名、日文名、圖鑑編號 (#0025) 或特性..."
+                autocomplete="off"
+              />
+              <button type="button" id="clear-search-btn" class="clear-input-btn hidden" aria-label="清除搜尋文字">
+                清除
+              </button>
+            </div>
+
+            <div class="select-group">
+              <label for="rarity-select" class="select-label">稀有度</label>
+              <select id="rarity-select" class="filter-select">
+                <option value="all">全部級別</option>
+                <option value="standard">一般寶可夢</option>
+                <option value="pseudo">準傳說寶可夢</option>
+                <option value="legendary">傳說的寶可夢</option>
+                <option value="mythical">幻之寶可夢</option>
+              </select>
+            </div>
+
+            <div class="select-group">
+              <label for="sort-select" class="select-label">排序方式</label>
+              <select id="sort-select" class="filter-select">
+                <option value="id-asc">圖鑑編號（由小到大）</option>
+                <option value="id-desc">圖鑑編號（由大到小）</option>
+                <option value="total-desc">種族值總和（最高優先）</option>
+                <option value="hp-desc">HP（最高優先）</option>
+                <option value="atk-desc">攻擊（最高優先）</option>
+                <option value="spa-desc">特攻（最高優先）</option>
+                <option value="spe-desc">速度（最高優先）</option>
+                <option value="weight-desc">體重（由重到輕）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-group-label">世代地區</span>
+            <div id="generation-filters" class="segmented-bar" role="group" aria-label="依世代地區篩選"></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-group-label">屬性篩選</span>
+            <div id="type-filters" class="type-filter-bar" role="group" aria-label="依屬性篩選"></div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p class="results-summary" id="results-summary">正在顯示 125 筆資料</p>
+          <div class="compare-tray-bar" id="compare-tray-bar">
+            <span class="compare-tray-label" id="compare-tray-text">對比清單：已選 3 隻</span>
+            <a href="#/compare" class="text-action-link">前往能力對比</a>
+          </div>
+        </div>
+
+        <div id="pokemon-grid" class="pokemon-grid" aria-live="polite"></div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <img src="./images/items/poke-ball.png" alt="精靈球圖示" class="empty-ball-img" />
+          <h2 class="empty-title">找不到符合條件的寶可夢</h2>
+          <p class="empty-desc">請嘗試調整搜尋關鍵字、更換世代地區或重設屬性篩選條件。</p>
+          <button type="button" id="empty-reset-btn" class="primary-cta">顯示全部寶可夢</button>
+        </div>
+      </section>
+
+      <!-- 視圖二：屬性相剋表與雙屬性防禦計算器 -->
+      <section id="view-types" class="spa-view" aria-labelledby="types-heading">
+        <div class="section-header">
+          <p class="hero-kicker">
+            <span>屬性相剋系統</span>
+            <span aria-hidden="true">·</span>
+            <span>第六世代起通用規則</span>
+          </p>
+          <h1 id="types-heading" class="section-title">18 屬性相剋表與雙屬性防禦計算</h1>
+          <p class="section-desc">
+            選擇任一單屬性或雙屬性組合，即時計算所有 18 種攻擊屬性對該防禦組合的傷害倍率，並可於下方交互式矩陣查詢完整相剋關係。
+          </p>
+        </div>
+
+        <div class="type-calculator-layout">
+          <div class="calc-selectors">
+            <div class="calc-block">
+              <h2 class="calc-block-title">第一屬性（必選）</h2>
+              <div id="calc-type-1" class="calc-type-grid" role="group" aria-label="選擇第一屬性"></div>
+            </div>
+            <div class="calc-block">
+              <h2 class="calc-block-title">第二屬性（選填）</h2>
+              <div id="calc-type-2" class="calc-type-grid" role="group" aria-label="選擇第二屬性"></div>
+            </div>
+          </div>
+
+          <div class="calc-results-panel" id="calc-results-panel">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="matrix-section">
+          <div class="matrix-header">
+            <div>
+              <h2 class="calc-block-title">完整 18 × 18 屬性相剋矩陣</h2>
+              <p class="matrix-hint" id="matrix-readout">將滑鼠移至或點擊表格任一格，即可檢視攻擊方與防禦方的精確倍率說明。</p>
+            </div>
+            <div class="matrix-legend" aria-label="倍率圖例">
+              <span class="legend-item"><span class="legend-box mult-2">2×</span> 效果絕佳</span>
+              <span class="legend-item"><span class="legend-box mult-05">½</span> 效果不好</span>
+              <span class="legend-item"><span class="legend-box mult-0">0</span> 沒有效果</span>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <table id="type-matrix-table" class="type-matrix-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 視圖三：能力對比 -->
+      <section id="view-compare" class="spa-view" aria-labelledby="compare-heading">
+        <div class="section-header">
+          <p class="hero-kicker">
+            <span>種族值分析</span>
+            <span aria-hidden="true">·</span>
+            <span>最多同時比較 3 隻寶可夢</span>
+          </p>
+          <h1 id="compare-heading" class="section-title">寶可夢基礎能力與種族值對比</h1>
+          <p class="section-desc">
+            挑選至多三隻寶可夢進行六圍能力雷達圖疊加與逐項數值對照，快速掌握各自在體力、攻防與速度上的定位差異。
+          </p>
+        </div>
+
+        <div class="compare-selectors-grid" id="compare-selectors-grid"></div>
+
+        <div class="compare-workspace">
+          <div class="radar-panel">
+            <h2 class="calc-block-title">六圍種族值雷達圖</h2>
+            <div id="radar-chart-container" class="radar-chart-container"></div>
+            <div id="radar-legend" class="radar-legend"></div>
+          </div>
+
+          <div class="compare-table-panel">
+            <h2 class="calc-block-title">各項數據詳細比較</h2>
+            <div id="compare-table-container" class="compare-table-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 視圖四：收藏與六人隊伍分析 -->
+      <section id="view-favorites" class="spa-view" aria-labelledby="favorites-heading">
+        <div class="section-header">
+          <p class="hero-kicker">
+            <span>個人訓練家檔案</span>
+            <span aria-hidden="true">·</span>
+            <span>本機自動儲存</span>
+          </p>
+          <h1 id="favorites-heading" class="section-title">我的收藏圖鑑與對戰隊伍編組</h1>
+          <p class="section-desc">
+            管理你收藏的寶可夢並編組最多六隻成員的對戰隊伍，系統會即時分析全隊在 18 種屬性下的弱點重疊與聯防覆蓋率。
+          </p>
+        </div>
+
+        <div class="team-builder-section">
+          <div class="team-header-row">
+            <h2 class="calc-block-title">對戰隊伍編組（最多 6 隻）</h2>
+            <button type="button" id="clear-team-btn" class="utility-btn">清空隊伍</button>
+          </div>
+          <div id="team-slots-grid" class="team-slots-grid"></div>
+          <div id="team-coverage-panel" class="team-coverage-panel"></div>
+        </div>
+
+        <div class="favorites-list-section">
+          <div class="team-header-row">
+            <h2 class="calc-block-title">已收藏的寶可夢（<span id="favorites-count-num">0</span>）</h2>
+            <a href="#/pokedex" class="text-action-link">回到圖鑑繼續瀏覽</a>
+          </div>
+          <div id="favorites-grid" class="pokemon-grid"></div>
+          <div id="favorites-empty" class="empty-state hidden">
+            <img src="./images/items/luxury-ball.png" alt="豪華球圖示" class="empty-ball-img" />
+            <h3 class="empty-title">尚未收藏任何寶可夢</h3>
+            <p class="empty-desc">在圖鑑卡片右上角點擊愛心圖示，即可將喜愛的寶可夢加入個人收藏。</p>
+            <a href="#/pokedex" class="primary-cta">前往圖鑑總覽</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">寶可夢生態圖鑑資料庫 · 純靜態 HTML / CSS / JavaScript 單頁應用</p>
+        <p class="footer-note">收錄資料與官方立繪圖片皆已本地化存放於專案資料夾，可直接透過 GitHub Pages 部署。</p>
+      </div>
+    </footer>
+
+    <!-- 寶可夢詳細檔案視窗 (Modal) -->
+    <div id="pokemon-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-pokemon-name">
+      <div class="modal-dialog">
+        <div class="modal-topbar">
+          <div class="modal-nav-controls">
+            <button type="button" id="modal-prev-btn" class="utility-btn">← 上一隻</button>
+            <button type="button" id="modal-next-btn" class="utility-btn">下一隻 →</button>
+          </div>
+          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="關閉視窗">關閉 ✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script defer src="./js/pokemon-data.js"></script>
+    <script defer src="./js/type-chart.js"></script>
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>
