@@ -1,0 +1,375 @@
+/* Restored Pokémon GK Figure Gallery & Real TCG Card Showcase Styles */
+.gk-sec {
+  background: linear-gradient(155deg, #101420, #1c1927 55%, #231915);
+  color: #f8fafc;
+  border-radius: 26px;
+  padding: 1.65rem 1.75rem;
+  margin-bottom: 1.9rem;
+  box-shadow: 0 22px 54px rgba(15, 19, 29, 0.22);
+  border: 1.5px solid rgba(251, 191, 36, 0.28);
+}
+
+.gk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.gk-eyebrow {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fbbf24;
+  display: inline-block;
+  margin-bottom: 0.22rem;
+}
+
+.gk-title {
+  font-size: 1.42rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.gk-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-top: 0.15rem;
+}
+
+.gk-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.gk-filters {
+  display: flex;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.gk-pill {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font: 700 0.76rem inherit;
+  padding: 0.32rem 0.82rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.16s;
+}
+
+.gk-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.gk-pill.active {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  border-color: transparent;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.gk-sort {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  font: 700 0.76rem inherit;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gk-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.gk-stat {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 0.58rem 0.82rem;
+}
+
+.gk-stat small {
+  display: block;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.gk-stat strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.04rem;
+  color: #fde68a;
+  font-weight: 800;
+}
+
+.gk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.1rem;
+}
+
+.gk-card {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+  cursor: pointer;
+}
+
+.gk-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251, 191, 36, 0.62);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+}
+
+.gk-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #0b0e16;
+  overflow: hidden;
+}
+
+.gk-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gk-card:hover .gk-img-wrap img {
+  transform: scale(1.04);
+}
+
+.gk-badge {
+  position: absolute;
+  top: 0.68rem;
+  left: 0.68rem;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.gk-badge.available {
+  background: rgba(22, 163, 74, 0.9);
+  color: #fff;
+}
+
+.gk-badge.preorder {
+  background: rgba(245, 158, 11, 0.94);
+  color: #0f172a;
+}
+
+.gk-badge.soldout {
+  background: rgba(100, 116, 139, 0.9);
+  color: #f8fafc;
+}
+
+.gk-scale {
+  position: absolute;
+  top: 0.68rem;
+  right: 0.68rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 0.22rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.gk-body {
+  padding: 0.92rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  flex: 1;
+}
+
+.gk-studio {
+  font-size: 0.72rem;
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+.gk-name {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.gk-specs {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.gk-price-row {
+  margin-top: auto;
+  padding-top: 0.62rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.gk-price-twd {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #fde68a;
+}
+
+.gk-price-usd {
+  font-size: 0.74rem;
+  color: #93c5fd;
+  font-weight: 800;
+}
+
+.gk-btn-row {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.gk-btn-detail,
+.gk-btn-calc {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 0.46rem 0.55rem;
+  font: 800 0.74rem inherit;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.gk-btn-detail {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #0f172a;
+}
+
+.gk-btn-calc {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.gk-btn-detail:hover,
+.gk-btn-calc:hover {
+  filter: brightness(1.08);
+}
+
+/* Real TCG Card Display inside #hot-tcg */
+.real-tcg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.real-tcg-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #181e2c, #283148);
+  padding: 0.45rem;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(15, 19, 29, 0.18);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.real-tcg-frame:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 22px 40px rgba(15, 19, 29, 0.28);
+}
+
+.real-tcg-frame img {
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.real-tcg-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.25rem 0.1rem;
+  color: #f8fafc;
+}
+
+.real-tcg-meta strong {
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.real-tcg-meta span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fbbf24;
+  white-space: nowrap;
+}
+
+/* GK Detail Modal */
+.gk-modal-img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 0.85rem;
+}
+
+.gk-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.gk-spec-item {
+  background: #f3f6fb;
+  border-radius: 11px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.76rem;
+}
+
+.gk-spec-item small {
+  display: block;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.gk-spec-item strong {
+  color: #0f172a;
+}
+
+@media (max-width: 720px) {
+  .gk-summary-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gk-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}

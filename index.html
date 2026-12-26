@@ -1,306 +1,975 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>寶可夢生態圖鑑資料庫</title>
-    <meta
-      name="description"
-      content="收錄第一至第九世代代表性寶可夢的繁體中文單頁式靜態圖鑑資料庫，提供屬性相剋計算、種族值對比與隊伍分析功能。"
-    />
-    <meta property="og:title" content="寶可夢生態圖鑑資料庫" />
-    <meta
-      property="og:description"
-      content="收錄第一至第九世代代表性寶可夢的繁體中文單頁式靜態圖鑑資料庫，提供屬性相剋計算、種族值對比與隊伍分析功能。"
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="./images/items/poke-ball.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="#/pokedex" class="brand-wordmark">寶可夢生態圖鑑</a>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小火龍 | Pokédex 經管專題旗艦站 × PokéTrade AI</title>
+<meta name="description" content="小火龍 Pokédex 經管專題旗艦站：含關都圖鑑、PokéTrade AI 連結、美國卡牌市集與成本試算、台灣寶可夢活動與自動播放原創多軌情境配樂。" />
+<meta property="og:title" content="小火龍 | Pokédex 經管專題旗艦站 × PokéTrade AI" />
+<meta property="og:description" content="小火龍 Pokédex 經管專題旗艦站：含關都圖鑑、美國卡牌市集與成本試算、台灣寶可夢活動與自動播放原創多軌情境配樂。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./css/poketrade-game.css" />
+<link rel="stylesheet" href="./css/gk-gallery.css" />
+<style>
+:root{--fire:#ff5722;--fire-d:#d6320c;--fire-g:#ff9f2e;--fire-s:#fff2eb;--us:#1d4ed8;--up:#16a34a;--dn:#dc2626;--s95:#0f131d;--s90:#181e2c;--s80:#252e42;--s60:#57637d;--s30:#d8e0ee;--s10:#f3f6fb;--sh:0 20px 50px rgba(15,19,29,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC',-apple-system,sans-serif;color:var(--s90);background:radial-gradient(circle at 10% 10%,rgba(255,87,34,.11),transparent 34%),radial-gradient(circle at 90% 15%,rgba(255,159,46,.12),transparent 30%),linear-gradient(180deg,#f8faff,#edf2fa);min-height:100vh;line-height:1.55;overflow-x:hidden;padding-bottom:5.2rem}
+.site-header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:3px solid var(--fire);box-shadow:0 6px 22px rgba(15,19,29,.06)}
+.header-inner{max-width:1240px;margin:0 auto;padding:.65rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--s90)}
+.pokeball-icon{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#ef3e23 46%,#181e2c 46%,#181e2c 54%,#fff 54%);border:2.5px solid #181e2c;position:relative;flex-shrink:0}
+.pokeball-icon::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid #181e2c}
+.brand-title{font-weight:900;font-size:1.05rem;display:block;line-height:1.15}
+.brand-sub{font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:800;color:var(--fire);letter-spacing:.08em}
+.nav-links{display:flex;gap:.2rem;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--s60);font-weight:700;font-size:.82rem;padding:.36rem .68rem;border-radius:999px;transition:.2s}
+.nav-links a:hover,.nav-links a.active{background:var(--fire-s);color:var(--fire-d)}
+.header-actions{display:flex;align-items:center;gap:.5rem}
+.cart-btn{border:none;background:var(--s90);color:#fff;font:700 .78rem inherit;padding:.4rem .8rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.cart-btn:hover{background:var(--fire)}
+.cart-cnt{background:#ff9f2e;color:#181e2c;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:900;padding:.04rem .4rem;border-radius:999px}
+.search-box{display:flex;align-items:center;background:var(--s10);border:1.5px solid var(--s30);border-radius:999px;padding:.2rem .3rem .2rem .75rem}
+.search-box input{border:none;background:transparent;outline:none;font:600 .8rem inherit;width:115px}
+.search-btn{border:none;background:linear-gradient(135deg,#ff7029,#e33a10);color:#fff;font:700 .74rem inherit;padding:.3rem .7rem;border-radius:999px;cursor:pointer}
+.container{max-width:1240px;margin:0 auto;padding:1.25rem 1.2rem 2rem}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.pager-btn{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1.5px solid var(--s30);border-radius:14px;padding:.45rem .85rem;cursor:pointer;font:800 .86rem inherit;color:var(--s80)}
+.pager-btn img{width:28px;height:28px;object-fit:contain}
+.pager-btn.prev{justify-self:start}.pager-btn.next{justify-self:end}
+.pager-pill{background:linear-gradient(135deg,var(--s95),var(--s80));color:#fff;padding:.45rem 1.05rem;border-radius:999px;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff6b2b;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+.hero-card,.sec{background:#fff;border-radius:26px;box-shadow:var(--sh);margin-bottom:1.9rem;border:1px solid rgba(255,255,255,.95)}
+.hero-card{overflow:hidden}.sec{padding:1.7rem 1.9rem}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;padding-bottom:.75rem;border-bottom:2px solid var(--s10)}
+.sec-t{font-size:1.28rem;font-weight:900;display:flex;align-items:center;gap:.55rem}
+.sec-t::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(180deg,var(--fire),var(--fire-g))}
+.hero-grid{display:grid;grid-template-columns:1.06fr 1.14fr;min-height:550px}
+.stage{position:relative;background:radial-gradient(circle at 50% 42%,#fff8f3,#ffe6d4 52%,#ffd0b2);padding:1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
+.stage.t-grass{background:radial-gradient(circle at 50% 42%,#f4fff6,#daf8e1 55%,#bcedc7)}
+.stage.t-water{background:radial-gradient(circle at 50% 42%,#f2faff,#d5eeff 55%,#b5e0ff)}
+.stage.t-dragon{background:radial-gradient(circle at 50% 42%,#f2f4ff,#dce2ff 55%,#c1cbff)}
+#pCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.bg-no{position:absolute;top:.4rem;left:1.2rem;font-family:'Orbitron',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;color:rgba(24,30,44,.06);z-index:1}
+.stage-top{width:100%;display:flex;justify-content:flex-end;gap:.4rem;z-index:3;flex-wrap:wrap}
+.pill-btn{border:1.5px solid rgba(24,30,44,.12);background:rgba(255,255,255,.92);color:var(--s80);font:700 .76rem inherit;padding:.38rem .78rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+.pill-btn.active{background:linear-gradient(135deg,#ff7029,#e33a10);color:#fff;border-color:transparent}
+.style-bar{display:flex;gap:.25rem;background:rgba(255,255,255,.8);padding:.26rem;border-radius:999px;z-index:3;flex-wrap:wrap;justify-content:center}
+.s-tab{border:none;background:transparent;color:var(--s60);font:800 .73rem inherit;padding:.3rem .65rem;border-radius:999px;cursor:pointer}
+.s-tab.active{background:var(--s90);color:#fff}
+.art-wrap{position:relative;width:280px;height:260px;display:flex;align-items:center;justify-content:center;z-index:2;cursor:zoom-in}
+.ring{position:absolute;width:250px;height:250px;border-radius:50%;border:2px dashed rgba(255,87,34,.3);animation:spin 24s linear infinite}
+.ring-in{position:absolute;width:195px;height:195px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.92),rgba(255,255,255,.12) 72%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.poke-img{position:relative;z-index:3;max-width:235px;max-height:235px;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(24,30,44,.22));animation:flt 3.5s ease-in-out infinite}
+.poke-img.pix{image-rendering:pixelated;min-width:155px;min-height:155px}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.flame-box{width:100%;background:rgba(255,255,255,.9);border-radius:16px;padding:.8rem .95rem;z-index:3}
+.flame-h{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:800;margin-bottom:.4rem}
+.flame-tag{color:var(--fire-d);background:var(--fire-s);padding:.12rem .55rem;border-radius:999px;font-size:.7rem}
+.flame-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.f-btn{border:1px solid var(--s30);background:#fff;border-radius:9px;padding:.32rem .2rem;font:700 .72rem inherit;cursor:pointer;color:var(--s60)}
+.f-btn.active{background:linear-gradient(135deg,#ff7e29,#e33a10);color:#fff;border-color:transparent}
+.info-panel{padding:1.8rem 2rem;display:flex;flex-direction:column;justify-content:space-between;gap:.9rem}
+.poke-no{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;color:var(--fire)}
+.poke-name{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:900;line-height:1.1}
+.badges{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.t-badge{padding:.28rem .85rem;border-radius:999px;color:#fff;font-weight:800;font-size:.82rem}
+.t-火{background:linear-gradient(135deg,#ff7a2f,#e83b14)}.t-飛行{background:linear-gradient(135deg,#89bff8,#4c8eda)}.t-龍{background:linear-gradient(135deg,#6e7bf2,#464ec9)}.t-草{background:linear-gradient(135deg,#5fd068,#38a148)}.t-毒{background:linear-gradient(135deg,#b56ae8,#833ab4)}.t-水{background:linear-gradient(135deg,#4db5ff,#2383d6)}
+.lore-box{background:var(--s10);border-left:4px solid var(--fire);border-radius:0 16px 16px 0;padding:.85rem 1rem}
+.l-tab{border:none;background:#fff;color:var(--s60);font:700 .72rem inherit;padding:.18rem .6rem;border-radius:999px;cursor:pointer;margin-right:.3rem}
+.l-tab.active{background:var(--s90);color:#fff}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;background:#f8fafd;border:1.5px solid #e6ecf5;border-radius:16px;padding:.9rem 1rem}
+.spec-full{grid-column:1/-1;border-top:1px dashed #dce4f0;padding-top:.5rem}
+.ab-pill{display:inline-flex;align-items:center;gap:.3rem;background:#fff;border:1px solid var(--s30);border-radius:999px;padding:.16rem .65rem;font-size:.82rem;font-weight:700;cursor:pointer;margin-right:.35rem}
+.item-strip{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:linear-gradient(90deg,#fff6f0,#f8fafd);border:1px solid #f2dfd4;border-radius:12px;padding:.45rem .75rem;font-size:.74rem;font-weight:700}
+.item-chip{display:inline-flex;align-items:center;gap:.28rem;background:#fff;border:1px solid #e6ecf5;border-radius:999px;padding:.14rem .55rem .14rem .3rem}
+.item-chip img{width:18px;height:18px;image-rendering:pixelated}
+.game-card{background:linear-gradient(135deg,#10172a,#1e1b4b 52%,#431407);color:#fff;border-radius:26px;padding:1.85rem 2rem;margin-bottom:1.9rem;border:2px solid rgba(255,159,46,.45);box-shadow:0 22px 50px rgba(15,19,29,.22)}
+.game-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:1.5rem;align-items:center}
+.game-btn{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,#ff6b2b,#e11d48);color:#fff;text-decoration:none;font:900 .92rem inherit;padding:.72rem 1.35rem;border-radius:14px;box-shadow:0 10px 24px rgba(225,29,72,.35)}
+.game-panel{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:1.15rem;text-align:center}
+.game-panel img{height:76px;object-fit:contain;margin:0 .4rem}
+.f-pills{display:flex;gap:.38rem;flex-wrap:wrap}
+.f-pill{border:1.5px solid var(--s30);background:var(--s10);color:var(--s60);font:800 .78rem inherit;padding:.32rem .8rem;border-radius:999px;cursor:pointer}
+.f-pill.active,.f-pill:hover{background:linear-gradient(135deg,#ff7029,#e33a10);color:#fff;border-color:transparent}
+.biz-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem;background:var(--s10);padding:.4rem;border-radius:14px}
+.b-tab{flex:1;min-width:140px;border:none;background:transparent;color:var(--s60);font:800 .8rem inherit;padding:.58rem .75rem;border-radius:10px;cursor:pointer}
+.b-tab.active{background:var(--s90);color:#fff}
+.b-pane{display:none}.b-pane.active{display:block}
+.calc-grid,.slider-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.c-box{background:#f8fafd;border:1.5px solid #e2e8f0;border-radius:18px;padding:1.1rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.field-lbl{display:block;font-size:.73rem;font-weight:800;color:var(--s60);margin-bottom:.18rem}
+.b-inp{width:100%;border:1.5px solid var(--s30);background:#fff;border-radius:9px;padding:.42rem .65rem;font:700 .84rem inherit}
+.res-box{margin-top:.7rem;background:linear-gradient(135deg,#fff5ee,#fff);border:1.5px solid #fed7aa;border-radius:12px;padding:.8rem .95rem;font-size:.82rem}
+.res-l{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.25rem}
+.res-t{display:flex;justify-content:space-between;font-weight:900;font-size:.98rem;color:var(--fire-d);border-top:1px dashed #fdba74;padding-top:.4rem;margin-top:.3rem}
+.slider-item{margin-bottom:.8rem}.slider-head{display:flex;justify-content:space-between;font-size:.82rem;font-weight:800;margin-bottom:.2rem}
+.slider-item input{width:100%;accent-color:var(--fire)}
+.rev-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.rev-kpi{background:var(--s90);color:#fff;border-radius:14px;padding:.8rem .95rem}
+.rev-kpi small{font-size:.7rem;color:#94a3b8;display:block}
+.rev-kpi strong{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:#fbbf24;display:block}
+.escrow-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.65rem;margin-bottom:1rem}
+.e-step{background:#f8fafd;border:1.5px solid #e2e8f0;border-radius:16px;padding:.85rem .65rem;text-align:center;font-size:.76rem}
+.s-num{width:26px;height:26px;border-radius:50%;background:var(--fire);color:#fff;font-family:'Orbitron',sans-serif;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-bottom:.35rem}
+.funnel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem}
+.fn-card{border-radius:16px;padding:.95rem;color:#fff;font-size:.78rem}
+.comp-tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.comp-tbl th{background:var(--s90);color:#fff;padding:.65rem .75rem;text-align:left}
+.comp-tbl td{padding:.65rem .75rem;border-bottom:1px solid #e2e8f0;font-weight:600}
+.comp-highlight{background:#fff4ec!important;color:var(--fire-d);font-weight:900!important}
+.us-banner{background:linear-gradient(135deg,#0b1633,#172554 55%,#7c2d12);color:#fff;border-radius:20px;padding:1.15rem 1.3rem;margin-bottom:1.15rem;display:grid;grid-template-columns:1.35fr 1fr;gap:1rem;align-items:center}
+.us-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.us-kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:.55rem .7rem}
+.us-kpi strong{font-family:'Orbitron',sans-serif;color:#fbbf24;font-size:.98rem;display:block}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem;background:#f8fafd;border:1.5px solid #e4ebf5;border-radius:14px;padding:.65rem .9rem}
+.curr-tog{display:inline-flex;background:#e2e8f0;padding:.18rem;border-radius:999px;gap:.18rem}
+.c-btn{border:none;background:transparent;color:var(--s60);font:800 .74rem inherit;padding:.24rem .68rem;border-radius:999px;cursor:pointer}
+.c-btn.active{background:var(--s90);color:#fff}
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.1rem}
+.tr-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;transition:.22s}
+.tr-card:hover{transform:translateY(-4px);border-color:var(--us)}
+.tr-thumb{width:92px;height:126px;flex-shrink:0;border-radius:10px;background:#0f172a;border:1.5px solid #cbd5e1;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:3px;box-shadow:0 6px 14px rgba(15,19,29,.12)}
+.tr-thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px;transition:transform .2s}
+.tr-thumb:hover img{transform:scale(1.05)}
+.tr-price{background:#f8fafc;border-radius:12px;padding:.6rem .75rem;border:1px solid #e2e8f0}
+.btn-buy{border:none;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font:800 .76rem inherit;padding:.5rem;border-radius:10px;cursor:pointer}
+.btn-swap{border:1.5px solid var(--fire);background:#fff;color:var(--fire-d);font:800 .76rem inherit;padding:.48rem;border-radius:10px;cursor:pointer}
+.post-box{margin-top:1.25rem;background:linear-gradient(135deg,#f8fafd,#fff5ef);border:1.5px dashed #f59e0b;border-radius:18px;padding:1.05rem 1.2rem}
+.post-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:.55rem;margin-top:.65rem;align-items:center}
+.tcg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.15rem}
+.foil-card{border-radius:16px;padding:.8rem;color:#fff;min-height:275px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:4px solid rgba(255,224,130,.75);box-shadow:0 14px 30px rgba(15,19,29,.2);transition:.25s}
+.foil-card:hover{transform:translateY(-5px)}
+.th-fire{background:linear-gradient(145deg,#4b1208,#a8280d 45%,#ff6b22)}.th-steel{background:linear-gradient(145deg,#162238,#2f4b78 48%,#7096cc)}.th-rgb{background:linear-gradient(135deg,#e52d27,#2ecc71 50%,#2980b9)}.th-elec{background:linear-gradient(145deg,#1b2238,#4d4513 48%,#f5b915)}.th-psy{background:linear-gradient(145deg,#1b1138,#58288a 52%,#b04cff)}
+.tcg-art{height:135px;margin:.35rem 0;border-radius:10px;background:radial-gradient(circle,rgba(255,255,255,.24),rgba(0,0,0,.25));display:flex;align-items:center;justify-content:center}
+.tcg-art img{max-height:122px;max-width:90%;object-fit:contain}
+.clock-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;background:linear-gradient(135deg,#161d2f,#2b1d28 60%,#441e14);color:#fff;border-radius:16px;padding:.9rem 1.2rem;margin-bottom:1.15rem}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1rem}
+.ev-card{background:#f9fbff;border:1.5px solid #e3eaf5;border-radius:18px;padding:1rem 1.1rem;display:flex;flex-direction:column;justify-content:space-between;gap:.55rem}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.9rem}
+.gal-card{background:#f8fafd;border:1.5px solid #e4ebf5;border-radius:18px;padding:.85rem .7rem;text-align:center;cursor:zoom-in}
+.gal-card img{max-width:92px;max-height:92px;object-fit:contain}
+.gal-card img.pix{image-rendering:pixelated;width:72px;height:72px}
+.stats-lay{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:center}
+.st-row{display:grid;grid-template-columns:56px 40px 1fr;align-items:center;gap:.65rem;margin-bottom:.7rem;font-size:.86rem;font-weight:800}
+.st-segs{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;height:14px}
+.st-seg{background:#e7edf6;border-radius:3px}.st-seg.on{background:linear-gradient(180deg,#ff8f3f,#ff4d1a)}
+.evo-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.75rem}
+.evo-c{background:#f8fafd;border:2px solid #e5ecf6;border-radius:20px;padding:1rem .8rem;text-align:center;cursor:pointer}
+.evo-c.cur{background:linear-gradient(180deg,#fff5ee,#fff);border-color:var(--fire)}
+.evo-arrow{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--s60);font-size:.75rem;font-weight:800}
+.evo-arrow .arrow-icon{font-size:1.4rem;color:var(--fire)}
+.forms-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.quiz-card{background:linear-gradient(135deg,#181f32,#2d1e2b 55%,#3d1c14);color:#fff;border-radius:26px;padding:1.8rem 2rem;margin-bottom:1.9rem}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:760px}
+.q-opt{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);color:#fff;font:700 .9rem inherit;padding:.75rem .95rem;border-radius:12px;cursor:pointer;text-align:left}
+.q-opt.ok{background:rgba(46,204,113,.3);border-color:#2ecc71}.q-opt.no{background:rgba(231,76,60,.3);border-color:#e74c3c}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.85rem}
+.mini-it{background:#f8fafd;border:1.5px solid #e4ebf5;border-radius:18px;padding:.85rem .7rem;text-align:center;cursor:pointer}
+.mini-it.active{border-color:var(--fire);background:var(--fire-s)}
+.mini-it img{width:78px;height:78px;object-fit:contain}
+.bgm-dock{position:fixed;bottom:.85rem;left:50%;transform:translateX(-50%);z-index:950;background:rgba(15,19,29,.94);backdrop-filter:blur(14px);color:#fff;border:1.5px solid rgba(255,159,46,.42);border-radius:999px;padding:.44rem .9rem;display:flex;align-items:center;gap:.55rem;box-shadow:0 14px 36px rgba(0,0,0,.38);max-width:96vw;flex-wrap:wrap;justify-content:center;transition:border-color .25s,box-shadow .25s}
+.bgm-dock.is-playing{border-color:rgba(255,159,46,.72);box-shadow:0 14px 36px rgba(0,0,0,.42),0 0 22px rgba(255,112,41,.18)}
+.bgm-dock.needs-unlock .bgm-btn{animation:bgmPulse 1.8s ease-in-out infinite}
+@keyframes bgmPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,41,.55)}50%{box-shadow:0 0 0 8px rgba(255,122,41,0)}}
+.bgm-btn{border:none;background:linear-gradient(135deg,#ff7029,#e11d48);color:#fff;font:900 .75rem inherit;padding:.38rem .88rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.38rem;white-space:nowrap;transition:transform .15s}
+.bgm-btn:hover{transform:translateY(-1px)}
+.bgm-eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px;width:12px}
+.bgm-eq i{display:block;width:2.5px;background:#fff;border-radius:2px;animation:eqBar .78s ease-in-out infinite alternate}
+.bgm-eq i:nth-child(2){animation-delay:.18s;height:100%}
+.bgm-eq i:nth-child(3){animation-delay:.36s;height:60%}
+@keyframes eqBar{0%{height:3px}100%{height:11px}}
+.bgm-now{font-size:.69rem;color:#fbbf24;font-weight:800;letter-spacing:.02em;white-space:nowrap;padding:0 .15rem}
+.bgm-p{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#cbd5e1;font:700 .7rem inherit;padding:.24rem .6rem;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap}
+.bgm-p:hover{background:rgba(255,255,255,.16);color:#fff}
+.bgm-p.active{background:#ff9f2e;color:#0f131d;border-color:#ff9f2e;font-weight:900}
+.bgm-vol{display:inline-flex;align-items:center;gap:.28rem;padding-left:.2rem;border-left:1px solid rgba(255,255,255,.14)}
+.bgm-mute{border:none;background:transparent;color:#e2e8f0;font-size:.9rem;cursor:pointer;line-height:1;padding:.15rem}
+.bgm-slider{width:64px;accent-color:#ff9f2e;cursor:pointer;height:4px}
+.modal-bg{position:fixed;inset:0;z-index:999;background:rgba(12,16,26,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1.2rem}
+.modal-bg.open{display:flex}
+.modal-b{background:#fff;border-radius:24px;max-width:580px;width:100%;padding:1.6rem;position:relative;max-height:90vh;overflow-y:auto}
+.m-cls{position:absolute;top:.9rem;right:.9rem;width:32px;height:32px;border-radius:50%;border:none;background:var(--s10);font:800 1.1rem inherit;cursor:pointer}
+.toast{position:fixed;bottom:4.6rem;right:1.4rem;background:var(--s95);color:#fff;padding:.7rem 1.1rem;border-radius:12px;font:700 .84rem inherit;border-left:4px solid var(--fire);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:1100}
+.toast.show{opacity:1;transform:translateY(0)}
+.site-footer{background:var(--s95);color:#a6b0c3;padding:2rem 1.2rem 3.8rem;text-align:center;font-size:.82rem;line-height:1.7}
+.site-footer a{color:var(--fire-g);text-decoration:none}
+@media(max-width:960px){.hero-grid,.game-grid,.calc-grid,.slider-grid,.us-banner,.stats-lay{grid-template-columns:1fr}.evo-chain,.forms-row,.post-grid,.escrow-flow,.funnel-grid,.ev-grid{grid-template-columns:1fr}.evo-arrow{transform:rotate(90deg)}}
+@media(max-width:640px){.pager{grid-template-columns:1fr 1fr}.pager-pill{grid-column:1/-1;order:-1;justify-self:center}.q-opts,.rev-kpis,.us-kpis,.flame-btns{grid-template-columns:1fr 1fr}.nav-links{display:none}.bgm-dock{border-radius:20px;padding:.52rem .72rem;bottom:.55rem;gap:.4rem}.bgm-now{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand" onclick="loadPokemonByKey('0004');switchMusicScene('explore')">
+      <div class="pokeball-icon"></div>
+      <div><span class="brand-title">寶可夢圖鑑 Pokédex</span><span class="brand-sub">CHARMANDER • 經管專題 × PokéTrade AI</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#pokedex-main" class="active" onclick="autoSceneHint('explore')">小火龍圖鑑</a>
+      <a href="#poketrade-game" onclick="autoSceneHint('battle')">🎮 遊戲與拆卡</a>
+      <a href="#gk-gallery" onclick="autoSceneHint('explore')">🗿 GK 模型</a>
+      <a href="#biz-capstone" onclick="autoSceneHint('market')">📊 經管專題</a>
+      <a href="#us-trade" onclick="autoSceneHint('market')">🇺🇸 美國交易</a>
+      <a href="#tw-events" onclick="autoSceneHint('explore')">台灣活動</a>
+      <a href="#quiz-sec" onclick="autoSceneHint('battle')">❓ 知識問答</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCartModal()">🛒 交易車 <span class="cart-cnt" id="cartCount">0</span></button>
+      <form class="search-box" onsubmit="handleSearch(event)">
+        <input id="searchInput" placeholder="搜尋編號/名稱" />
+        <button type="submit" class="search-btn">搜尋</button>
+      </form>
+    </div>
+  </div>
+</header>
 
-        <nav class="main-nav" aria-label="主要導覽">
-          <a href="#/pokedex" class="nav-link is-active" data-route="pokedex">圖鑑總覽</a>
-          <a href="#/types" class="nav-link" data-route="types">屬性相剋</a>
-          <a href="#/compare" class="nav-link" data-route="compare">能力對比</a>
-          <a href="#/favorites" class="nav-link" data-route="favorites">收藏與隊伍</a>
-        </nav>
+<main class="container" id="top">
+  <div class="pager">
+    <button class="pager-btn prev" onclick="navigateNeighbor(-1)"><span>←</span><img id="prevThumb" src="" alt="" /><span id="prevNo" style="font-family:'Orbitron';font-size:.72rem"></span><span id="prevName"></span></button>
+    <div class="pager-pill"><span class="dot"></span><span>經管畢業專題版 • 圖鑑 × 美國行情 × PokéTrade AI</span></div>
+    <button class="pager-btn next" onclick="navigateNeighbor(1)"><span id="nextName"></span><span id="nextNo" style="font-family:'Orbitron';font-size:.72rem"></span><img id="nextThumb" src="" alt="" /><span>→</span></button>
+  </div>
 
-        <div class="header-action">
-          <button type="button" id="random-explore-btn" class="primary-cta">隨機探索</button>
+  <!-- HERO POKEDEX -->
+  <section class="hero-card" id="pokedex-main" onmouseenter="autoSceneHint('explore')">
+    <div class="hero-grid">
+      <div class="stage" id="visualStage">
+        <canvas id="pCanvas"></canvas>
+        <div class="bg-no" id="bgNumber">No.0004</div>
+        <div class="stage-top">
+          <button class="pill-btn" onclick="playPokemonCry()">🔊 叫聲</button>
+          <button class="pill-btn" id="backViewBtn" onclick="toggleBackView()" style="display:none">🔄 背面</button>
+          <button class="pill-btn" id="shinyBtn" onclick="toggleShiny()">✨ 異色型態</button>
+        </div>
+        <div class="style-bar">
+          <button class="s-tab active" onclick="setArtStyle('official',this)">官方立繪</button>
+          <button class="s-tab" onclick="setArtStyle('home',this)">HOME 3D</button>
+          <button class="s-tab" id="dreamTabBtn" onclick="setArtStyle('dream',this)">夢境插畫</button>
+          <button class="s-tab" onclick="setArtStyle('showdown',this)">3D 動態</button>
+          <button class="s-tab" id="gen5TabBtn" onclick="setArtStyle('gen5',this)">黑白像素</button>
+        </div>
+        <div class="art-wrap" onclick="openCurrentHeroLightbox()" title="點擊放大圖片">
+          <div class="ring"></div><div class="ring-in"></div>
+          <img id="pokemonImg" class="poke-img" src="" alt="小火龍" />
+        </div>
+        <div class="flame-box" id="flameMeterBox">
+          <div class="flame-h"><span>🔥 小火龍尾巴火焰生命力（聯動情境音樂）</span><span class="flame-tag" id="flameStatusTag">元氣滿滿</span></div>
+          <div class="flame-btns">
+            <button class="f-btn active" onclick="setFlameMood('normal',this)">日常健康</button>
+            <button class="f-btn" onclick="setFlameMood('battle',this)">激昂戰鬥</button>
+            <button class="f-btn" onclick="setFlameMood('weak',this)">沒有活力</button>
+            <button class="f-btn" onclick="setFlameMood('rain',this)">下雨時刻</button>
+          </div>
+          <p id="flameCaption" style="font-size:.76rem;color:var(--s60);margin-top:.4rem">尾巴上的火焰穩定燃燒著，代表小火龍現在身體健康、活力充沛！</p>
         </div>
       </div>
-    </header>
 
-    <main class="main-shell">
-      <!-- 視圖一：圖鑑總覽 -->
-      <section id="view-pokedex" class="spa-view is-active" aria-labelledby="pokedex-heading">
-        <div class="editorial-hero">
-          <div class="hero-text-col">
-            <p class="hero-kicker">
-              <span>全世代生態檔案</span>
-              <span aria-hidden="true">·</span>
-              <span>第一至第九世代</span>
-              <span aria-hidden="true">·</span>
-              <span>繁體中文圖鑑</span>
-            </p>
-            <h1 id="pokedex-heading" class="hero-title">寶可夢自然生態圖鑑資料庫</h1>
-            <p class="hero-subtitle">
-              收錄關都至帕底亞九大地區代表性寶可夢的完整種族值、進化脈絡、雙屬性抗性與生態記述，支援離線靜態瀏覽與跨世代檢索。
-            </p>
+      <div class="info-panel">
+        <div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+            <span class="poke-no" id="pokeNo">No.0004</span>
+            <span style="font-size:.78rem;color:var(--s60);font-weight:600" id="pokeForeign"></span>
           </div>
-          <div class="hero-utility-col">
-            <div class="hero-metrics" aria-label="資料庫統計">
-              <div class="metric-item">
-                <span class="metric-value" id="metric-total-count">125</span>
-                <span class="metric-label">收錄物種</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-value">9</span>
-                <span class="metric-label">探索地區</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-value">18</span>
-                <span class="metric-label">屬性系統</span>
-              </div>
-            </div>
-            <div class="workspace-controls">
-              <button type="button" id="theme-toggle-btn" class="utility-btn" aria-pressed="false">
-                深色主題
-              </button>
-              <button type="button" id="reset-filters-top-btn" class="utility-btn">
-                重設篩選
-              </button>
-            </div>
+          <div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.2rem">
+            <h1 class="poke-name" id="pokeName">小火龍</h1>
+            <div class="badges" id="typeBadges"></div>
           </div>
         </div>
-
-        <div class="filter-panel" aria-label="搜尋與篩選工具列">
-          <div class="search-sort-row">
-            <div class="search-box">
-              <label for="search-input" class="sr-only">搜尋寶可夢名稱、編號或特性</label>
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5-3.5"></path>
-              </svg>
-              <input
-                id="search-input"
-                type="search"
-                class="search-input"
-                placeholder="搜尋中文名、英文名、日文名、圖鑑編號 (#0025) 或特性..."
-                autocomplete="off"
-              />
-              <button type="button" id="clear-search-btn" class="clear-input-btn hidden" aria-label="清除搜尋文字">
-                清除
-              </button>
-            </div>
-
-            <div class="select-group">
-              <label for="rarity-select" class="select-label">稀有度</label>
-              <select id="rarity-select" class="filter-select">
-                <option value="all">全部級別</option>
-                <option value="standard">一般寶可夢</option>
-                <option value="pseudo">準傳說寶可夢</option>
-                <option value="legendary">傳說的寶可夢</option>
-                <option value="mythical">幻之寶可夢</option>
-              </select>
-            </div>
-
-            <div class="select-group">
-              <label for="sort-select" class="select-label">排序方式</label>
-              <select id="sort-select" class="filter-select">
-                <option value="id-asc">圖鑑編號（由小到大）</option>
-                <option value="id-desc">圖鑑編號（由大到小）</option>
-                <option value="total-desc">種族值總和（最高優先）</option>
-                <option value="hp-desc">HP（最高優先）</option>
-                <option value="atk-desc">攻擊（最高優先）</option>
-                <option value="spa-desc">特攻（最高優先）</option>
-                <option value="spe-desc">速度（最高優先）</option>
-                <option value="weight-desc">體重（由重到輕）</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-group-label">世代地區</span>
-            <div id="generation-filters" class="segmented-bar" role="group" aria-label="依世代地區篩選"></div>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-group-label">屬性篩選</span>
-            <div id="type-filters" class="type-filter-bar" role="group" aria-label="依屬性篩選"></div>
+        <div class="lore-box">
+          <div id="loreTabs" style="margin-bottom:.4rem"></div>
+          <p id="loreText" style="font-size:.92rem"></p>
+        </div>
+        <div class="specs">
+          <div><small style="color:var(--s60);font-weight:700">身高</small><div id="pokeHeight" style="font-weight:800"></div></div>
+          <div><small style="color:var(--s60);font-weight:700">體重</small><div id="pokeWeight" style="font-weight:800"></div></div>
+          <div><small style="color:var(--s60);font-weight:700">性別</small><div id="pokeGender" style="font-weight:800"></div></div>
+          <div><small style="color:var(--s60);font-weight:700">分類</small><div id="pokeCategory" style="font-weight:800"></div></div>
+          <div class="spec-full">
+            <small style="color:var(--s60);font-weight:700">特性（點擊查看說明）</small>
+            <div id="abilityPills" style="margin-top:.25rem"></div>
+            <div id="abilityDescBox" style="font-size:.78rem;color:var(--s60);background:#fff;padding:.4rem .65rem;border-radius:8px;border:1px solid #e7edf6;margin-top:.35rem"></div>
           </div>
         </div>
-
-        <div class="results-bar">
-          <p class="results-summary" id="results-summary">正在顯示 125 筆資料</p>
-          <div class="compare-tray-bar" id="compare-tray-bar">
-            <span class="compare-tray-label" id="compare-tray-text">對比清單：已選 3 隻</span>
-            <a href="#/compare" class="text-action-link">前往能力對比</a>
-          </div>
+        <div class="item-strip">
+          <span>關聯道具：</span>
+          <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" onerror="this.style.display='none'">精靈球</span>
+          <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charcoal.png" alt="" onerror="this.style.display='none'">木炭</span>
+          <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-x.png" alt="" onerror="this.style.display='none'">噴火龍進化石X</span>
+          <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-y.png" alt="" onerror="this.style.display='none'">噴火龍進化石Y</span>
         </div>
-
-        <div id="pokemon-grid" class="pokemon-grid" aria-live="polite"></div>
-
-        <div id="empty-state" class="empty-state hidden">
-          <img src="./images/items/poke-ball.png" alt="精靈球圖示" class="empty-ball-img" />
-          <h2 class="empty-title">找不到符合條件的寶可夢</h2>
-          <p class="empty-desc">請嘗試調整搜尋關鍵字、更換世代地區或重設屬性篩選條件。</p>
-          <button type="button" id="empty-reset-btn" class="primary-cta">顯示全部寶可夢</button>
-        </div>
-      </section>
-
-      <!-- 視圖二：屬性相剋表與雙屬性防禦計算器 -->
-      <section id="view-types" class="spa-view" aria-labelledby="types-heading">
-        <div class="section-header">
-          <p class="hero-kicker">
-            <span>屬性相剋系統</span>
-            <span aria-hidden="true">·</span>
-            <span>第六世代起通用規則</span>
-          </p>
-          <h1 id="types-heading" class="section-title">18 屬性相剋表與雙屬性防禦計算</h1>
-          <p class="section-desc">
-            選擇任一單屬性或雙屬性組合，即時計算所有 18 種攻擊屬性對該防禦組合的傷害倍率，並可於下方交互式矩陣查詢完整相剋關係。
-          </p>
-        </div>
-
-        <div class="type-calculator-layout">
-          <div class="calc-selectors">
-            <div class="calc-block">
-              <h2 class="calc-block-title">第一屬性（必選）</h2>
-              <div id="calc-type-1" class="calc-type-grid" role="group" aria-label="選擇第一屬性"></div>
-            </div>
-            <div class="calc-block">
-              <h2 class="calc-block-title">第二屬性（選填）</h2>
-              <div id="calc-type-2" class="calc-type-grid" role="group" aria-label="選擇第二屬性"></div>
-            </div>
-          </div>
-
-          <div class="calc-results-panel" id="calc-results-panel">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-        <div class="matrix-section">
-          <div class="matrix-header">
-            <div>
-              <h2 class="calc-block-title">完整 18 × 18 屬性相剋矩陣</h2>
-              <p class="matrix-hint" id="matrix-readout">將滑鼠移至或點擊表格任一格，即可檢視攻擊方與防禦方的精確倍率說明。</p>
-            </div>
-            <div class="matrix-legend" aria-label="倍率圖例">
-              <span class="legend-item"><span class="legend-box mult-2">2×</span> 效果絕佳</span>
-              <span class="legend-item"><span class="legend-box mult-05">½</span> 效果不好</span>
-              <span class="legend-item"><span class="legend-box mult-0">0</span> 沒有效果</span>
-            </div>
-          </div>
-          <div class="matrix-scroll">
-            <table id="type-matrix-table" class="type-matrix-table"></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 視圖三：能力對比 -->
-      <section id="view-compare" class="spa-view" aria-labelledby="compare-heading">
-        <div class="section-header">
-          <p class="hero-kicker">
-            <span>種族值分析</span>
-            <span aria-hidden="true">·</span>
-            <span>最多同時比較 3 隻寶可夢</span>
-          </p>
-          <h1 id="compare-heading" class="section-title">寶可夢基礎能力與種族值對比</h1>
-          <p class="section-desc">
-            挑選至多三隻寶可夢進行六圍能力雷達圖疊加與逐項數值對照，快速掌握各自在體力、攻防與速度上的定位差異。
-          </p>
-        </div>
-
-        <div class="compare-selectors-grid" id="compare-selectors-grid"></div>
-
-        <div class="compare-workspace">
-          <div class="radar-panel">
-            <h2 class="calc-block-title">六圍種族值雷達圖</h2>
-            <div id="radar-chart-container" class="radar-chart-container"></div>
-            <div id="radar-legend" class="radar-legend"></div>
-          </div>
-
-          <div class="compare-table-panel">
-            <h2 class="calc-block-title">各項數據詳細比較</h2>
-            <div id="compare-table-container" class="compare-table-container"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 視圖四：收藏與六人隊伍分析 -->
-      <section id="view-favorites" class="spa-view" aria-labelledby="favorites-heading">
-        <div class="section-header">
-          <p class="hero-kicker">
-            <span>個人訓練家檔案</span>
-            <span aria-hidden="true">·</span>
-            <span>本機自動儲存</span>
-          </p>
-          <h1 id="favorites-heading" class="section-title">我的收藏圖鑑與對戰隊伍編組</h1>
-          <p class="section-desc">
-            管理你收藏的寶可夢並編組最多六隻成員的對戰隊伍，系統會即時分析全隊在 18 種屬性下的弱點重疊與聯防覆蓋率。
-          </p>
-        </div>
-
-        <div class="team-builder-section">
-          <div class="team-header-row">
-            <h2 class="calc-block-title">對戰隊伍編組（最多 6 隻）</h2>
-            <button type="button" id="clear-team-btn" class="utility-btn">清空隊伍</button>
-          </div>
-          <div id="team-slots-grid" class="team-slots-grid"></div>
-          <div id="team-coverage-panel" class="team-coverage-panel"></div>
-        </div>
-
-        <div class="favorites-list-section">
-          <div class="team-header-row">
-            <h2 class="calc-block-title">已收藏的寶可夢（<span id="favorites-count-num">0</span>）</h2>
-            <a href="#/pokedex" class="text-action-link">回到圖鑑繼續瀏覽</a>
-          </div>
-          <div id="favorites-grid" class="pokemon-grid"></div>
-          <div id="favorites-empty" class="empty-state hidden">
-            <img src="./images/items/luxury-ball.png" alt="豪華球圖示" class="empty-ball-img" />
-            <h3 class="empty-title">尚未收藏任何寶可夢</h3>
-            <p class="empty-desc">在圖鑑卡片右上角點擊愛心圖示，即可將喜愛的寶可夢加入個人收藏。</p>
-            <a href="#/pokedex" class="primary-cta">前往圖鑑總覽</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p class="footer-copy">寶可夢生態圖鑑資料庫 · 純靜態 HTML / CSS / JavaScript 單頁應用</p>
-        <p class="footer-note">收錄資料與官方立繪圖片皆已本地化存放於專案資料夾，可直接透過 GitHub Pages 部署。</p>
       </div>
-    </footer>
+    </div>
+  </section>
 
-    <!-- 寶可夢詳細檔案視窗 (Modal) -->
-    <div id="pokemon-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-pokemon-name">
-      <div class="modal-dialog">
-        <div class="modal-topbar">
-          <div class="modal-nav-controls">
-            <button type="button" id="modal-prev-btn" class="utility-btn">← 上一隻</button>
-            <button type="button" id="modal-next-btn" class="utility-btn">下一隻 →</button>
+  <!-- POKETRADE.AI.STUDIO INLINE PLAYABLE GAME -->
+  <section class="game-card" id="poketrade-game" onmouseenter="autoSceneHint('battle')">
+    <div id="poketradeInlineRoot"></div>
+  </section>
+
+  <!-- BUSINESS MANAGEMENT CAPSTONE SUITE -->
+  <section class="sec" id="biz-capstone" onmouseenter="autoSceneHint('market')">
+    <div class="sec-h">
+      <h2 class="sec-t">📊 經營管理專題商業分析與決策儀表板</h2>
+      <span style="font-size:.8rem;color:var(--s60);font-weight:800">專題口試專用：即時成本、ROI 與財務模型試算</span>
+    </div>
+    <div class="biz-tabs">
+      <button class="b-tab active" onclick="switchBizTab('calc',this)">1. 跨境成本與 PSA ROI</button>
+      <button class="b-tab" onclick="switchBizTab('rev',this)">2. 平台營收 GMV 模擬</button>
+      <button class="b-tab" onclick="switchBizTab('esc',this)">3. Escrow 驗卡與風控</button>
+      <button class="b-tab" onclick="switchBizTab('mkt',this)">4. OMO 漏斗與 RFM</button>
+      <button class="b-tab" onclick="switchBizTab('cmp',this)">5. 競品比較矩陣</button>
+    </div>
+
+    <div class="b-pane active" id="biz-calc">
+      <div class="calc-grid">
+        <div class="c-box">
+          <h3>🚢 美國進口落地成本與毛利試算（Landed Cost）</h3>
+          <div class="f-row">
+            <div><label class="field-lbl">美國卡價 (USD $)</label><input type="number" step="0.01" id="lcUsd" class="b-inp" value="78.06" oninput="calcLandedCost()"></div>
+            <div><label class="field-lbl">匯率 (1 USD → TWD)</label><input type="number" step="0.01" id="lcFx" class="b-inp" value="32.94" oninput="calcLandedCost()"></div>
           </div>
-          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="關閉視窗">關閉 ✕</button>
+          <div class="f-row">
+            <div><label class="field-lbl">集運＋美境稅費 (USD)</label><input type="number" step="0.5" id="lcShipUsd" class="b-inp" value="14.00" oninput="calcLandedCost()"></div>
+            <div><label class="field-lbl">台灣預期售價 (NTD)</label><input type="number" step="10" id="lcTwSell" class="b-inp" value="3650" oninput="calcLandedCost()"></div>
+          </div>
+          <div class="res-box" id="lcResult"></div>
         </div>
-        <div id="modal-body" class="modal-body"></div>
+        <div class="c-box">
+          <h3>🏆 PSA 鑑定投資報酬率試算（Grading ROI）</h3>
+          <div class="f-row">
+            <div><label class="field-lbl">裸卡買入成本 (USD)</label><input type="number" step="0.01" id="psaRaw" class="b-inp" value="279.79" oninput="calcPsaRoi()"></div>
+            <div><label class="field-lbl">送評＋保險運費 (USD)</label><input type="number" step="1" id="psaFee" class="b-inp" value="35.00" oninput="calcPsaRoi()"></div>
+          </div>
+          <div class="f-row">
+            <div><label class="field-lbl">PSA 10 市價 (USD)</label><input type="number" step="1" id="psa10Price" class="b-inp" value="1061.77" oninput="calcPsaRoi()"></div>
+            <div><label class="field-lbl">PSA 9 市價 (USD)</label><input type="number" step="1" id="psa9Price" class="b-inp" value="310.00" oninput="calcPsaRoi()"></div>
+          </div>
+          <div class="res-box" id="psaResult"></div>
+        </div>
       </div>
     </div>
 
-    <script defer src="./js/pokemon-data.js"></script>
-    <script defer src="./js/type-chart.js"></script>
-    <script defer src="./js/app.js"></script>
-  </body>
+    <div class="b-pane" id="biz-rev">
+      <div class="slider-grid">
+        <div class="c-box">
+          <h3>📈 平台月營收與損益平衡模擬器</h3>
+          <div class="slider-item"><div class="slider-head"><span>月成交筆數</span><span id="valOrders">650 筆</span></div><input type="range" id="simOrders" min="100" max="3000" step="50" value="650" oninput="calcRevenue()"></div>
+          <div class="slider-item"><div class="slider-head"><span>平均客單價 AOV</span><span id="valAov">NT$ 2,800</span></div><input type="range" id="simAov" min="800" max="10000" step="200" value="2800" oninput="calcRevenue()"></div>
+          <div class="slider-item"><div class="slider-head"><span>平台抽成 Take Rate</span><span id="valFee">6.5%</span></div><input type="range" id="simFee" min="2" max="12" step="0.5" value="6.5" oninput="calcRevenue()"></div>
+          <div class="slider-item"><div class="slider-head"><span>Pro 訂閱會員 (NT$199/月)</span><span id="valSubs">180 人</span></div><input type="range" id="simSubs" min="0" max="1000" step="20" value="180" oninput="calcRevenue()"></div>
+        </div>
+        <div>
+          <div class="rev-kpis" id="revKpiGrid"></div>
+          <div class="c-box" style="margin-top:.8rem;font-size:.8rem;color:var(--s60)">
+            <strong style="color:var(--s90)">💼 商業模式畫布四大獲利支柱：</strong>C2C 交易抽成（5-8%）＋ Pro 數據訂閱 ＋ 高價卡驗卡/PSA代送抽佣 ＋ 台灣實體卡店 B2B2C 導流分潤。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="b-pane" id="biz-esc">
+      <div class="escrow-flow">
+        <div class="e-step"><div class="s-num">1</div><strong>買家託管付款</strong><p>款項暫存平台信託帳戶</p></div>
+        <div class="e-step"><div class="s-num">2</div><strong>賣家寄送驗卡</strong><p>48h內寄達台北檢驗中心</p></div>
+        <div class="e-step"><div class="s-num">3</div><strong>三重物理驗卡</strong><p>微距紋理＋紫光燈＋品相</p></div>
+        <div class="e-step"><div class="s-num">4</div><strong>貼標寄出買家</strong><p>封裝防偽雷射封條投保寄送</p></div>
+        <div class="e-step"><div class="s-num">5</div><strong>驗收完成撥款</strong><p>確認無誤自動撥款完成閉環</p></div>
+      </div>
+      <div class="c-box" style="font-size:.83rem;color:var(--s60)">
+        <strong>⚖️ 法規與智財權風險管理：</strong>定位為「二級市場資訊媒合與託管平台」，尊重 ©Pokémon 商標權不自行印製販售；串接台灣央行匯率設 15 分鐘鎖價避險；自動提示超過 NT$2,000 關稅門檻。
+      </div>
+    </div>
+
+    <div class="b-pane" id="biz-mkt">
+      <div class="funnel-grid">
+        <div class="fn-card" style="background:linear-gradient(135deg,#f97316,#ea580c)"><strong>ACQUISITION 獲客</strong><p>小火龍圖鑑＋畫廊帶來免費自然流量，降低 CAC 獲客成本。</p></div>
+        <div class="fn-card" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)"><strong>ACTIVATION 活躍</strong><p>台灣時間活動行事曆＋PokéTrade 模擬遊戲提升每週回訪率。</p></div>
+        <div class="fn-card" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"><strong>RETENTION 留存</strong><p>美國 6 個月價格走勢＋降價提醒培養收藏投資客黏著度。</p></div>
+        <div class="fn-card" style="background:linear-gradient(135deg,#059669,#047857)"><strong>OMO 導流變現</strong><p>線上搓合交易並導流至台北／台中／高雄合作道館線下驗卡。</p></div>
+      </div>
+      <div class="c-box" style="font-size:.83rem;color:var(--s60)">
+        <strong>🎯 RFM 客群分層：</strong>VIP 投資客推播 PSA 10 漲幅預警；對戰玩家推播《波導探求者》構築賽程；IP 輕度粉絲以知識小問答與快閃店維持好感。
+      </div>
+    </div>
+
+    <div class="b-pane" id="biz-cmp">
+      <div style="overflow-x:auto">
+        <table class="comp-tbl">
+          <thead><tr><th>比較維度</th><th>台灣拍賣 / FB 社團</th><th>美國 TCGplayer</th><th>本專題整合平台</th></tr></thead>
+          <tbody>
+            <tr><td>價格透明與稅費</td><td>人工喊價、易炒作</td><td>準確（純美元無台幣稅運）</td><td class="comp-highlight">美國實盤＋台幣關稅落地試算</td></tr>
+            <tr><td>假卡防範機制</td><td>低（易遇假卡詐騙）</td><td>中（跨國退貨成本高）</td><td class="comp-highlight">Escrow 託管＋三重物理驗卡</td></tr>
+            <tr><td>內容與遊戲導流</td><td>無內容（純買賣）</td><td>僅有英文文章</td><td class="comp-highlight">圖鑑＋台灣活動＋PokéTrade AI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- US MARKETPLACE -->
+  <section class="sec" id="us-trade" onmouseenter="autoSceneHint('market')">
+    <div class="sec-h">
+      <h2 class="sec-t">🇺🇸 寶可夢卡牌交易中心（以美國 TCGplayer / PriceCharting 為主）</h2>
+      <button class="pill-btn" onclick="openCartModal()">🛒 查看交易車 (<span id="cartCountInline">0</span>)</button>
+    </div>
+    <div class="us-banner">
+      <div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:.7rem;color:#93c5fd;font-weight:800">US MARKET BENCHMARK • 1 USD = 32.94 TWD</div>
+        <h3 style="font-size:1.18rem;font-weight:900;margin:.15rem 0">美國英語原版實盤報價 ＆ 玩家交換市集</h3>
+        <p style="font-size:.82rem;color:#cbd5e1">點擊卡圖看 6 個月美元走勢；點「🧮 帶入成本」可直接導入上方經管落地成本計算機！</p>
+      </div>
+      <div class="us-kpis">
+        <div class="us-kpi"><small style="font-size:.68rem;color:#cbd5e1">小火龍 151 IR</small><strong>$82.00</strong></div>
+        <div class="us-kpi"><small style="font-size:.68rem;color:#cbd5e1">噴火龍 151 SIR</small><strong>$315.00</strong></div>
+        <div class="us-kpi"><small style="font-size:.68rem;color:#cbd5e1">月亮伊布 VMAX</small><strong>$1,580</strong></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="f-pills">
+        <button class="f-pill active" onclick="filterTrade('all',this)">全部美國掛單</button>
+        <button class="f-pill" onclick="filterTrade('charmander-line',this)">🔥 小火龍／噴火龍線</button>
+        <button class="f-pill" onclick="filterTrade('chase-2026',this)">💎 美國高價神卡</button>
+        <button class="f-pill" onclick="filterTrade('user-post',this)">🤝 玩家上架</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:.55rem;flex-wrap:wrap">
+        <div class="curr-tog">
+          <button class="c-btn active" onclick="setCurrencyMode('both',this)">USD+台幣</button>
+          <button class="c-btn" onclick="setCurrencyMode('usd',this)">僅USD</button>
+          <button class="c-btn" onclick="setCurrencyMode('twd',this)">僅台幣</button>
+        </div>
+        <select id="tradeSort" onchange="renderTradeGrid()" style="border:1.5px solid var(--s30);border-radius:999px;padding:.3rem .75rem;font:700 .78rem inherit">
+          <option value="hot">熱度優先</option><option value="desc">價格高→低</option><option value="asc">價格低→高</option>
+        </select>
+      </div>
+    </div>
+    <div class="tr-grid" id="tradeGrid"></div>
+    <div class="post-box">
+      <strong style="font-size:.94rem">📢 刊登美國市價掛單／發起以卡換卡</strong>
+      <form class="post-grid" onsubmit="postNewListing(event)">
+        <input id="postCardName" class="b-inp" placeholder="卡牌名稱 (如 Charmander 168/165)" required />
+        <input id="postCardSet" class="b-inp" placeholder="系列 (如 SV 151 EN)" required />
+        <select id="postCardCond" class="b-inp"><option value="NM (Near Mint)">NM</option><option value="PSA 10 Gem Mint">PSA 10</option><option value="LP">LP</option></select>
+        <input type="number" step="0.01" min="1" id="postCardUsd" class="b-inp" placeholder="美元報價 USD" required />
+        <button type="submit" class="btn-buy" style="padding:.52rem 1rem">+ 立即上架</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOT TCG CARDS -->
+  <section class="sec" id="hot-tcg">
+    <div class="sec-h">
+      <h2 class="sec-t">🔥 現在最火的寶可夢卡牌（繁中版／30週年／TCG Pocket）</h2>
+      <div class="f-pills">
+        <button class="f-pill active" onclick="filterTCG('all',this)">全部</button>
+        <button class="f-pill" onclick="filterTCG('m7',this)">⚡ 波導探求者</button>
+        <button class="f-pill" onclick="filterTCG('30th',this)">✨ 30週年</button>
+        <button class="f-pill" onclick="filterTCG('charizard',this)">🔥 噴火龍</button>
+        <button class="f-pill" onclick="filterTCG('pocket',this)">📱 Pocket 銀海傳說</button>
+      </div>
+    </div>
+    <div class="tcg-grid" id="tcgGrid"></div>
+  </section>
+
+  <!-- RESTORED POKEMON GK FIGURE GALLERY & PRICE GUIDE -->
+  <section class="gk-sec" id="gk-gallery" onmouseenter="autoSceneHint('explore')">
+    <div class="gk-head">
+      <div>
+        <span class="gk-eyebrow">🗿 COLLECTOR'S VAULT • 寶可夢 GK 雕像模型館藏</span>
+        <h2 class="gk-title">寶可夢 GK 模型典藏與價格總覽</h2>
+        <p class="gk-sub">收錄噴火龍、耿鬼、烈空坐、伊布、皮卡丘與超夢限量樹脂場景雕像，含工作室、比例、發光機構與即時台幣／美元參考價。</p>
+      </div>
+      <div class="gk-filters">
+        <button class="gk-pill active" onclick="filterGk('all',this)">全部館藏</button>
+        <button class="gk-pill" onclick="filterGk('available',this)">現貨典藏</button>
+        <button class="gk-pill" onclick="filterGk('preorder',this)">開放預購</button>
+        <button class="gk-pill" onclick="filterGk('soldout',this)">已截單</button>
+      </div>
+    </div>
+    <div class="gk-summary-bar" id="gkSummaryBar"></div>
+    <div class="gk-toolbar">
+      <span style="font-size:.78rem;color:#cbd5e1;font-weight:700">點擊模型卡片檢視完整塗裝材質、LED 燈效與限量銘牌資訊</span>
+      <select class="gk-sort" id="gkSort" onchange="renderGkGallery()">
+        <option value="default">精選排序</option>
+        <option value="desc">價格高 → 低</option>
+        <option value="asc">價格低 → 高</option>
+      </select>
+    </div>
+    <div class="gk-grid" id="gkGrid"></div>
+  </section>
+
+  <!-- TAIWAN TIME EVENTS -->
+  <section class="sec" id="tw-events" onmouseenter="autoSceneHint('explore')">
+    <div class="sec-h">
+      <h2 class="sec-t">🕒 寶可夢線上＆線下活動行事曆（台灣時間 UTC+8）</h2>
+      <div class="f-pills">
+        <button class="f-pill active" onclick="filterEvents('all',this)">全部活動</button>
+        <button class="f-pill" onclick="filterEvents('online',this)">🌐 線上遊戲</button>
+        <button class="f-pill" onclick="filterEvents('offline',this)">📍 台灣線下</button>
+        <button class="f-pill" onclick="filterEvents('live',this)">🔴 進行中</button>
+      </div>
+    </div>
+    <div class="clock-bar">
+      <div><small style="color:#ffd0b0;font-weight:700">TAIWAN STANDARD TIME (UTC+8)</small><div style="font-weight:800;font-size:.92rem">已同步 2026年12月底跨年檔期台灣時間</div></div>
+      <div id="twClock" style="font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:800;color:#ffae42"></div>
+    </div>
+    <div class="ev-grid" id="eventsGrid"></div>
+  </section>
+
+  <!-- MULTI-ERA GALLERY -->
+  <section class="sec" id="gallery-sec">
+    <div class="sec-h"><h2 class="sec-t" id="galleryTitle">小火龍跨世代圖像典藏館（1996 → 現代）</h2><span style="font-size:.8rem;color:var(--s60);font-weight:700">點擊圖片可放大檢視</span></div>
+    <div class="gal-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- STATS & EVOLUTION -->
+  <section class="sec" id="stats-sec">
+    <div class="sec-h"><h2 class="sec-t">能力值（種族值分佈）</h2></div>
+    <div class="stats-lay">
+      <div><div id="statBarsContainer"></div><div style="margin-top:.8rem;display:flex;justify-content:space-between;background:var(--fire-s);padding:.65rem .9rem;border-radius:10px;font-weight:800;color:var(--fire-d)"><span>總和 Total</span><span id="bstValue" style="font-family:'Orbitron'">309</span></div></div>
+      <div style="display:flex;justify-content:center;background:var(--s10);border-radius:18px;padding:1rem"><svg id="radarSvg" viewBox="0 0 280 260" width="250" height="235"></svg></div>
+    </div>
+  </section>
+
+  <section class="sec" id="evo-sec">
+    <div class="sec-h"><h2 class="sec-t">進化路線與特別樣子</h2></div>
+    <div class="evo-chain" id="evoChain"></div>
+    <div style="margin-top:1.3rem;padding-top:1.1rem;border-top:2px dashed #e2e8f0">
+      <div style="font-size:.9rem;font-weight:800;color:var(--s60);margin-bottom:.8rem">噴火龍的特別樣子（超級進化／超極巨化）</div>
+      <div class="forms-row" id="formsRow"></div>
+    </div>
+  </section>
+
+  <!-- POKEMON QUIZ (RESTORED FIRST EDITION + CAPSTONE) -->
+  <section class="quiz-card" id="quiz-sec" onmouseenter="autoSceneHint('battle')">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.7rem">
+      <span style="background:linear-gradient(90deg,#ff7e29,#ff451a);font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:800;padding:.26rem .8rem;border-radius:999px">❓ Pokémon QUIZ • 小火龍經典問答 ＆ 經管挑戰</span>
+      <span id="quizScorePill" style="font-family:'Orbitron',sans-serif;font-size:.82rem;font-weight:800;background:rgba(255,255,255,.15);padding:.26rem .8rem;border-radius:999px;color:#fde68a">得分：0 / 0</span>
+    </div>
+    <h2 id="quizQuestion" style="font-size:1.14rem;font-weight:800;margin-bottom:1rem;max-width:760px"></h2>
+    <div class="q-opts" id="quizOptions"></div>
+    <div style="margin-top:.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;max-width:760px;font-size:.88rem;color:#ffd8c2">
+      <span id="quizFeedbackText">考驗你對小火龍與經管市場的了解！</span>
+      <button class="pill-btn" onclick="nextQuiz()" style="background:#fff;color:#181e2c">下一題 →</button>
+    </div>
+  </section>
+
+  <!-- MINI DEX -->
+  <section class="sec">
+    <div class="sec-h"><h2 class="sec-t">關都最初的夥伴圖鑑（No.0001 - No.0009）</h2><button class="pill-btn" onclick="loadPokemonByKey('0004')">🔥 回到小火龍</button></div>
+    <div class="mini-grid" id="miniDexGrid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>小火龍經營管理專題旗艦站 × PokéTrade AI</strong> — 圖鑑參考自 <a href="https://tw.portal-pokemon.com/play/pokedex/" target="_blank" rel="noopener">台灣寶可夢官方網站</a> ｜ 遊戲：<a href="https://poketrade.ai.studio" target="_blank" rel="noopener">poketrade.ai.studio</a></p>
+  <p>內建情境配樂採用 Web Audio API 多軌即時合成原創交響／搖滾電子／City-Pop 爵士／豎琴氛圍曲，並具空間殘響與自動播放；美國市價僅供專題模擬與學術展示。</p>
+</footer>
+
+<div class="bgm-dock" role="region" aria-label="背景配樂播放器">
+  <button class="bgm-btn" id="bgmToggleBtn" onclick="toggleBGM()">▶ 播放配樂</button>
+  <span class="bgm-now" id="bgmNowTitle">暮光旅路 · Ballad / Orchestral</span>
+  <div style="display:flex;gap:.24rem;flex-wrap:wrap;justify-content:center">
+    <button class="bgm-p active" id="bgm-explore" onclick="switchMusicScene('explore',true)" title="抒情鋼琴弦樂">🌿 暮光旅路</button>
+    <button class="bgm-p" id="bgm-battle" onclick="switchMusicScene('battle',true)" title="交響搖滾電子">⚔️ 冠軍之殿</button>
+    <button class="bgm-p" id="bgm-market" onclick="switchMusicScene('market',true)" title="City-Pop 爵士律動">💼 玉虹霓虹</button>
+    <button class="bgm-p" id="bgm-center" onclick="switchMusicScene('center',true)" title="豎琴氛圍冥想">🌙 星夜觀星台</button>
+  </div>
+  <div class="bgm-vol">
+    <button class="bgm-mute" id="bgmMuteBtn" onclick="toggleBGMMute()" aria-label="靜音">🔊</button>
+    <input class="bgm-slider" id="bgmVolumeSlider" type="range" min="0" max="100" value="62" oninput="setBGMVolume(this.value)" aria-label="音量" />
+  </div>
+  <label style="font-size:.7rem;color:#94a3b8;display:flex;align-items:center;gap:.22rem;cursor:pointer;white-space:nowrap"><input type="checkbox" id="autoBgmSwitch" checked /> 自動切換</label>
+</div>
+
+<div class="modal-bg" id="detailModal" onclick="closeModal('detailModal',event)">
+  <div class="modal-b" onclick="event.stopPropagation()">
+    <button class="m-cls" onclick="closeModal('detailModal')">×</button>
+    <div style="height:230px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff3ea,#f5f7fc 75%);border-radius:16px;margin-bottom:.85rem"><img id="modalImg" src="" alt="" style="max-width:210px;max-height:210px;object-fit:contain" /></div>
+    <span id="modalEra" style="font-family:'Orbitron';font-size:.66rem;font-weight:800;color:var(--fire-d);background:var(--fire-s);padding:.14rem .5rem;border-radius:999px"></span>
+    <h3 id="modalTitle" style="font-size:1.2rem;font-weight:900;margin:.25rem 0"></h3>
+    <p id="modalDesc" style="font-size:.84rem;color:var(--s60);margin-bottom:.75rem"></p>
+    <div id="modalTrendBox" style="display:none;background:#f8fafd;border:1px solid #e2e8f0;border-radius:14px;padding:.8rem">
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;margin-bottom:.35rem"><span>🇺🇸 美國 6 個月走勢 (USD)</span><span id="modalTrendRange" style="color:var(--us)"></span></div>
+      <svg id="trendSvg" viewBox="0 0 460 115" width="100%" height="115"></svg>
+      <div id="modalPsaCompare" style="display:flex;justify-content:space-between;font-size:.75rem;font-weight:700;color:var(--s60);margin-top:.35rem"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="cartModal" onclick="closeModal('cartModal',event)">
+  <div class="modal-b" onclick="event.stopPropagation()">
+    <button class="m-cls" onclick="closeModal('cartModal')">×</button>
+    <h3 style="font-size:1.2rem;font-weight:900">🛒 我的美國市集交易／交換清單</h3>
+    <p style="font-size:.8rem;color:var(--s60)">依美國 TCGplayer 市場報價計算（1 USD = 32.94 TWD）</p>
+    <div id="cartList" style="display:flex;flex-direction:column;gap:.55rem;margin:.9rem 0"></div>
+    <div style="background:var(--fire-s);border-radius:14px;padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <div><small style="font-weight:700;color:var(--s60)">預估總額</small><div id="cartTotalUsd" style="font-family:'Orbitron';font-size:1.2rem;font-weight:900">$0.00 USD</div><div id="cartTotalNtd" style="font-size:.8rem;font-weight:800;color:var(--fire-d)">約 NT$ 0</div></div>
+      <button class="btn-buy" style="padding:.6rem 1.15rem" onclick="checkoutTrade()">送出美國市集交易提案</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="gkDetailModal" onclick="closeModal('gkDetailModal',event)">
+  <div class="modal-b" onclick="event.stopPropagation()" style="max-width:640px">
+    <button class="m-cls" onclick="closeModal('gkDetailModal')">×</button>
+    <img id="gkModalImg" class="gk-modal-img" src="" alt="" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <span id="gkModalStudio" style="font-size:.76rem;font-weight:800;color:#d97706;background:#fef3c7;padding:.18rem .6rem;border-radius:999px"></span>
+      <span id="gkModalStatus" style="font-size:.74rem;font-weight:800;padding:.18rem .6rem;border-radius:999px"></span>
+    </div>
+    <h3 id="gkModalTitle" style="font-size:1.3rem;font-weight:900;margin:.35rem 0 .1rem"></h3>
+    <div id="gkModalSub" style="font-size:.78rem;color:var(--s60);margin-bottom:.6rem"></div>
+    <div style="display:flex;align-items:baseline;gap:.65rem;background:var(--fire-s);padding:.6rem .85rem;border-radius:12px">
+      <strong id="gkModalTwd" style="font-family:'Orbitron';font-size:1.25rem;color:var(--fire-d)"></strong>
+      <span id="gkModalUsd" style="font-size:.82rem;font-weight:800;color:var(--us)"></span>
+    </div>
+    <div id="gkModalSpecs" class="gk-spec-grid"></div>
+    <p id="gkModalDesc" style="font-size:.84rem;color:var(--s80);line-height:1.6;margin-bottom:.65rem"></p>
+    <div style="background:#f8fafd;border:1px solid #e2e8f0;border-radius:12px;padding:.65rem .85rem;margin-bottom:.8rem">
+      <div style="font-size:.76rem;font-weight:900;margin-bottom:.3rem">📦 內附配件清單</div>
+      <ul id="gkModalAcc" style="padding-left:1.1rem;font-size:.78rem;color:var(--s60);line-height:1.55"></ul>
+    </div>
+    <button id="gkModalCalcBtn" class="btn-buy" style="width:100%;padding:.65rem">🧮 將此 GK 價格帶入經管成本試算</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./js/bgm-studio.js"></script>
+<script src="./js/gk-data.js"></script>
+<script src="./js/poketrade-game.js"></script>
+<script>
+const BASE="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
+const USD_TO_TWD=32.94;
+
+// 1. MULTI-SCENE OST ENGINE (Loaded via ./js/bgm-studio.js)
+
+// 2. CAPSTONE CALCULATORS
+function switchBizTab(id,btn){
+  document.querySelectorAll(".b-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+  document.querySelectorAll(".b-pane").forEach(p=>p.classList.remove("active"));document.getElementById("biz-"+id).classList.add("active");
+  autoSceneHint("market")
+}
+function calcLandedCost(){
+  const usd=+document.getElementById("lcUsd").value||0,fx=+document.getElementById("lcFx").value||32.94,ship=+document.getElementById("lcShipUsd").value||0,sell=+document.getElementById("lcTwSell").value||0;
+  const sub=(usd+ship)*fx,tax=sub>2000?Math.round(sub*.085):0,tot=Math.round(sub+tax),prof=Math.round(sell-tot),m=sell>0?((prof/sell)*100).toFixed(1):"0.0";
+  document.getElementById("lcResult").innerHTML=`<div class="res-l"><span>裸卡＋運費台幣</span><span>NT$ ${Math.round(sub).toLocaleString()}</span></div><div class="res-l"><span>跨境關稅＋5%營業稅(>2,000)</span><span>NT$ ${tax.toLocaleString()}</span></div><div class="res-t"><span>真實成本 / 預估毛利</span><span>NT$ ${tot.toLocaleString()} / ${prof>=0?"+":""}${prof.toLocaleString()} (${m}%)</span></div>`
+}
+function calcPsaRoi(){
+  const raw=+document.getElementById("psaRaw").value||0,fee=+document.getElementById("psaFee").value||0,p10=+document.getElementById("psa10Price").value||0,p9=+document.getElementById("psa9Price").value||0;
+  const cost=raw+fee,n10=p10-cost,r10=cost>0?((n10/cost)*100).toFixed(1):"0.0",n9=p9-cost;
+  document.getElementById("psaResult").innerHTML=`<div class="res-l"><span>總投入成本</span><span>$${cost.toFixed(2)} USD</span></div><div class="res-l"><span>PSA 9 損益</span><span style="color:${n9>=0?"#16a34a":"#dc2626"}">${n9>=0?"+":""}$${n9.toFixed(2)} USD</span></div><div class="res-t"><span>PSA 10 淨利 (ROI)</span><span>+$${n10.toFixed(2)} (${r10}%)</span></div>`
+}
+function calcRevenue(){
+  const ord=+document.getElementById("simOrders").value,aov=+document.getElementById("simAov").value,fee=+document.getElementById("simFee").value,sub=+document.getElementById("simSubs").value;
+  document.getElementById("valOrders").textContent=ord+" 筆";document.getElementById("valAov").textContent="NT$ "+aov.toLocaleString();document.getElementById("valFee").textContent=fee+"%";document.getElementById("valSubs").textContent=sub+" 人";
+  const gmv=ord*aov,rev=Math.round(gmv*(fee/100))+sub*199,net=rev-85000;
+  document.getElementById("revKpiGrid").innerHTML=`<div class="rev-kpi"><small>月交易總額 GMV</small><strong>NT$ ${gmv.toLocaleString()}</strong></div><div class="rev-kpi"><small>平台淨營收</small><strong>NT$ ${rev.toLocaleString()}</strong></div><div class="rev-kpi"><small>固定營運成本</small><strong style="color:#cbd5e1">NT$ 85,000</strong></div><div class="rev-kpi"><small>預估月淨利</small><strong style="color:${net>=0?"#4ade80":"#f87171"}">${net>=0?"+":""}NT$ ${net.toLocaleString()}</strong></div>`
+}
+function sendToCalculator(usd){
+  document.getElementById("lcUsd").value=usd;document.getElementById("lcTwSell").value=Math.round(usd*USD_TO_TWD*1.25);calcLandedCost();
+  document.getElementById("biz-capstone").scrollIntoView({behavior:"smooth"});showToast(`🧮 已將 $${usd} USD 帶入成本試算！`)
+}
+
+// 3. US MARKETPLACE DATA (Updated 2025/2026 TCGplayer / PriceCharting Benchmark + REAL TCG Card Scans)
+let US_TRADE_LISTINGS=[
+  {id:"u1",cat:["charmander-line"],source:"TCGplayer US • 2026 實盤",name:"Charmander #168/165 (IR)",set:"SV: Scarlet & Violet 151",condition:"NM",usd:82.00,psaLabel:"PSA 9: ~$95 ｜ PSA 10 均價: ~$285",trend:"+5.1%",up:true,history:[62,67,71,75,79,82],img:"https://images.pokemontcg.io/sv3pt5/168_hires.png"},
+  {id:"u2",cat:["charmander-line"],source:"TCGplayer US • Center Exclusive",name:"Charmander #044 (ETB Promo)",set:"SVP: Obsidian Flames Promo",condition:"NM",usd:68.50,psaLabel:"Raw NM: $68.50 ｜ 中心標 PSA 10: $1,800+",trend:"+8.4%",up:true,history:[49,54,58,61,65,68.5],img:"https://images.pokemontcg.io/svp/44_hires.png"},
+  {id:"u3",cat:["charmander-line"],source:"TCGplayer US • Shiny Vault",name:"Charmander #109/091 (Shiny)",set:"SV: Paldean Fates (異色閃卡)",condition:"NM",usd:34.00,psaLabel:"Raw NM: $34 ｜ PSA 10 均價: ~$115",trend:"+4.2%",up:true,history:[27,28,30,31,32.5,34],img:"https://images.pokemontcg.io/sv4pt5/109_hires.png"},
+  {id:"u4",cat:["charmander-line","chase-2026"],source:"TCGplayer US • 熱門成交",name:"Charizard ex #199/165 (SIR)",set:"SV: Scarlet & Violet 151",condition:"NM",usd:315.00,psaLabel:"PSA 9: ~$360 ｜ PSA 10 均價: ~$560",trend:"+12.6%",up:true,history:[215,245,268,282,299,315],img:"./images/cards/sv3pt5-199.png"},
+  {id:"u5",cat:["chase-2026"],source:"TCGplayer US • Moonbreon",name:"Umbreon VMAX #215/203 (Alt)",set:"SWSH: Evolving Skies",condition:"NM",usd:1580.00,psaLabel:"PSA 10 均價: $3,500+ (現代卡王)",trend:"+14.2%",up:true,history:[1120,1240,1320,1410,1495,1580],img:"./images/cards/swsh7-215.png"},
+  {id:"u6",cat:["chase-2026"],source:"TCGplayer / PriceCharting US",name:"Umbreon ex #161/131 'Sunbreon'",set:"SV: Prismatic Evolutions",condition:"NM",usd:1180.00,psaLabel:"PSA 9: ~$1,090 ｜ PSA 10: ~$4,100+",trend:"+6.8%",up:true,history:[980,1030,1080,1110,1150,1180],img:"./images/cards/sv8pt5-161.png"},
+  {id:"u7",cat:["chase-2026"],source:"TCGplayer US • Evolving Skies",name:"Rayquaza VMAX #218/203 (Alt)",set:"SWSH: Evolving Skies",condition:"NM",usd:1075.00,psaLabel:"PSA 10 均價: ~$2,100+",trend:"+9.7%",up:true,history:[780,840,905,960,1020,1075],img:"https://images.pokemontcg.io/swsh7/218_hires.png"},
+  {id:"u8",cat:["chase-2026"],source:"TCGplayer US • Fusion Strike",name:"Gengar VMAX #271/264 (Alt)",set:"SWSH: Fusion Strike",condition:"NM",usd:975.00,psaLabel:"PSA 10 均價: ~$2,050+",trend:"+18.4%",up:true,history:[620,710,790,855,920,975],img:"./images/cards/swsh8-271.png"},
+  {id:"u9",cat:["chase-2026"],source:"PriceCharting US • Van Gogh",name:"Pikachu Grey Felt Hat #085",set:"SVP Black Star Promo (梵谷聯名)",condition:"NM",usd:865.00,psaLabel:"PSA 10 均價: $2,200+",trend:"+15.3%",up:true,history:[510,590,665,730,810,865],img:"https://images.pokemontcg.io/svp/85_hires.png"},
+  {id:"u10",cat:["chase-2026"],source:"TCGplayer US • Lost Origin",name:"Giratina V #186/196 (Alt)",set:"SWSH: Lost Origin",condition:"NM",usd:755.00,psaLabel:"PSA 10 均價: $2,500+",trend:"+10.9%",up:true,history:[560,610,655,690,725,755],img:"./images/cards/swsh11-186.png"},
+  {id:"u11",cat:["chase-2026"],source:"TCGplayer US • Bubble Mew",name:"Mew ex #232/091 (SIR)",set:"SV: Paldean Fates (泡泡夢幻)",condition:"NM",usd:695.00,psaLabel:"PSA 10 均價: ~$1,450+",trend:"+16.2%",up:true,history:[430,495,550,605,650,695],img:"./images/cards/sv4pt5-232.png"},
+  {id:"u12",cat:["charmander-line","chase-2026"],source:"US Auction Benchmark",name:"Charizard #4/102 (1999 Base Set)",set:"1999 Wizards Base Set 經典版",condition:"Holo LP-NM",usd:420.00,psaLabel:"1st Ed PSA 9: $31,000+ ｜ PSA 10: ~$335,000",trend:"+3.4%",up:true,history:[365,380,392,402,412,420],img:"https://images.pokemontcg.io/base1/4_hires.png"}
+];
+let tradeFilter="all",currencyMode="both",tradeCart=[];
+function fmtP(u){const tw=Math.round(u*USD_TO_TWD).toLocaleString(),us="$"+u.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(currencyMode==="usd")return{m:us+" USD",s:"US Market"};if(currencyMode==="twd")return{m:"NT$ "+tw,s:"美金 "+us};return{m:us+" USD",s:"≈ NT$ "+tw}}
+function renderTradeGrid(){
+  const sort=document.getElementById("tradeSort").value;
+  let list=tradeFilter==="all"?[...US_TRADE_LISTINGS]:US_TRADE_LISTINGS.filter(i=>i.cat.includes(tradeFilter));
+  if(sort==="desc")list.sort((a,b)=>b.usd-a.usd);if(sort==="asc")list.sort((a,b)=>a.usd-b.usd);
+  const g=document.getElementById("tradeGrid");
+  if(!list.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:1.5rem;color:var(--s60)">目前無掛單，歡迎下方刊登！</div>';return}
+  g.innerHTML=list.map(i=>{const p=fmtP(i.usd);return `<article class="tr-card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Orbitron';font-size:.64rem;font-weight:800;background:#eff6ff;color:var(--us);padding:.14rem .5rem;border-radius:999px">${i.source}</span><span style="font-family:'Orbitron';font-size:.68rem;font-weight:800;padding:.14rem .5rem;border-radius:999px;background:${i.up?"#dcfce7":"#fee2e2"};color:${i.up?"#16a34a":"#dc2626"}">${i.up?"▲":"▼"} ${i.trend}</span></div><div style="display:flex;gap:.75rem;align-items:center"><div class="tr-thumb" onclick="openTradeTrendModal('${i.id}')"><img src="${i.img}" alt="${i.name}" onerror="this.src='${BASE}/other/official-artwork/4.png'"/></div><div><h3 style="font-size:.96rem;font-weight:900;line-height:1.25">${i.name}</h3><div style="font-size:.73rem;color:var(--s60)">${i.set}</div><div style="display:flex;gap:.3rem;margin-top:.35rem;flex-wrap:wrap"><span style="font-size:.68rem;font-weight:800;background:var(--s10);padding:.1rem .45rem;border-radius:6px">${i.condition}</span><span style="font-size:.68rem;font-weight:800;background:#eff6ff;color:var(--us);padding:.1rem .45rem;border-radius:6px;cursor:pointer" onclick="openTradeTrendModal('${i.id}')">📈 走勢</span><span style="font-size:.68rem;font-weight:800;background:var(--fire-s);color:var(--fire-d);padding:.1rem .45rem;border-radius:6px;cursor:pointer" onclick="sendToCalculator(${i.usd})">🧮 帶入成本</span></div></div></div><div class="tr-price"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Orbitron';font-size:1.12rem;font-weight:900">${p.m}</span><span style="font-size:.76rem;font-weight:800;color:var(--fire-d)">${p.s}</span></div><div style="font-size:.7rem;color:var(--s60);border-top:1px dashed #cbd5e1;margin-top:.3rem;padding-top:.28rem;font-weight:700">${i.psaLabel}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.45rem"><button class="btn-buy" onclick="addToTradeCart('${i.id}','buy')">購買 (${p.m})</button><button class="btn-swap" onclick="addToTradeCart('${i.id}','swap')">🤝 以卡換卡</button></div></article>`}).join("")
+}
+function filterTrade(c,b){tradeFilter=c;b.parentElement.querySelectorAll(".f-pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderTradeGrid()}
+function setCurrencyMode(m,b){currencyMode=m;b.parentElement.querySelectorAll(".c-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderTradeGrid()}
+function addToTradeCart(id,mode){const i=US_TRADE_LISTINGS.find(x=>x.id===id);if(!i)return;tradeCart.push({...i,mode});updateCartC();autoSceneHint("market");showToast((mode==="buy"?"加入購買：":"加入交換：")+i.name)}
+function updateCartC(){document.getElementById("cartCount").textContent=tradeCart.length;document.getElementById("cartCountInline").textContent=tradeCart.length}
+function openCartModal(){
+  const el=document.getElementById("cartList");
+  el.innerHTML=tradeCart.length?tradeCart.map((c,idx)=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafd;border:1px solid #e2e8f0;border-radius:12px;padding:.55rem .75rem"><div style="display:flex;align-items:center;gap:.6rem"><img src="${c.img}" style="width:38px;height:38px;object-fit:contain"/><div><div style="font-weight:800;font-size:.84rem">${c.name}</div><div style="font-size:.72rem;color:var(--s60)">${c.mode==="buy"?"💵 美金直購":"🤝 換卡"} • $${c.usd.toFixed(2)}</div></div></div><button onclick="removeCart(${idx})" style="border:none;background:#fee2e2;color:#dc2626;font-weight:800;border-radius:8px;padding:.2rem .5rem;cursor:pointer">移除</button></div>`).join(""):'<div style="text-align:center;padding:1.2rem;color:var(--s60)">清單目前是空的</div>';
+  const sum=tradeCart.reduce((a,c)=>a+c.usd,0);
+  document.getElementById("cartTotalUsd").textContent="$"+sum.toFixed(2)+" USD";
+  document.getElementById("cartTotalNtd").textContent="約 NT$ "+Math.round(sum*USD_TO_TWD).toLocaleString();
+  document.getElementById("cartModal").classList.add("open")
+}
+function removeCart(i){tradeCart.splice(i,1);updateCartC();openCartModal()}
+function checkoutTrade(){if(!tradeCart.length){showToast("請先加入卡牌");return}const n=tradeCart.length;tradeCart=[];updateCartC();closeModal("cartModal");showToast(`✅ 已送出 ${n} 張卡牌的 Escrow 交易提案！`)}
+function postNewListing(e){
+  e.preventDefault();
+  const n=document.getElementById("postCardName").value.trim(),s=document.getElementById("postCardSet").value.trim(),c=document.getElementById("postCardCond").value,u=parseFloat(document.getElementById("postCardUsd").value);
+  if(!n||!s||isNaN(u))return;
+  US_TRADE_LISTINGS.unshift({id:"u-"+Date.now(),cat:["user-post","charmander-line"],source:"玩家自訂掛單",name:n,set:s,condition:c,usd:u,psaLabel:"自訂美元掛單",trend:"NEW",up:true,history:[u*.85,u*.9,u*.93,u*.96,u*.98,u],img:`${BASE}/other/official-artwork/${n.toLowerCase().includes("charizard")||n.includes("噴火龍")?6:4}.png`});
+  e.target.reset();renderTradeGrid();showToast("🎉 已上架至美國交易市集！")
+}
+function openTradeTrendModal(id){
+  const i=US_TRADE_LISTINGS.find(x=>x.id===id);if(!i)return;
+  document.getElementById("modalImg").src=i.img;document.getElementById("modalEra").textContent=i.source;document.getElementById("modalTitle").textContent=i.name;document.getElementById("modalDesc").textContent=i.set+" ｜ "+i.condition;
+  document.getElementById("modalTrendBox").style.display="block";
+  const pts=i.history,minV=Math.min(...pts)*.92,maxV=Math.max(...pts)*1.06,ms=["07月","08月","09月","10月","11月","12月"];
+  const cs=pts.map((v,idx)=>({x:35+idx*78,y:85-((v-minV)/(maxV-minV||1))*62,v,m:ms[idx]}));
+  document.getElementById("trendSvg").innerHTML=`<polyline points="${cs.map(c=>c.x+","+c.y).join(" ")}" fill="none" stroke="#2563eb" stroke-width="3"/>`+cs.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#ff5722" stroke="#fff" stroke-width="1.5"/><text x="${c.x}" y="108" text-anchor="middle" font-size="10" fill="#64748b" font-weight="700">${c.m}</text><text x="${c.x}" y="${c.y-9}" text-anchor="middle" font-size="9.5" fill="#0f172a" font-weight="800">$${c.v.toFixed(0)}</text>`).join("");
+  document.getElementById("modalTrendRange").textContent="最新 $"+i.usd+" USD";
+  document.getElementById("modalPsaCompare").innerHTML=`<span>${i.psaLabel}</span><span>≈ NT$ ${Math.round(i.usd*USD_TO_TWD).toLocaleString()}</span>`;
+  document.getElementById("detailModal").classList.add("open")
+}
+
+// 4. HOT TCG (REAL OFFICIAL CARD SCANS) + GK GALLERY + TW EVENTS
+const HOT_TCG=[
+  {cat:["charizard","30th"],usd:"$315",name:"噴火龍 ex SIR #199",set:"Scarlet & Violet: 151",art:"./images/cards/sv3pt5-199.png",note:"151 系列人氣王牌，Raw NM 穩定站上 $300–$330 USD，PSA 10 約 $560！"},
+  {cat:["m7","30th"],usd:"$210",name:"皮卡丘 ex SIR #238",set:"Surging Sparks 超電突圍",art:"./images/cards/sv8-238.png",note:"星晶太晶皮卡丘神卡，實卡彩箔折射超吸睛，美國熱搜常勝軍。"},
+  {cat:["30th"],usd:"$1,580",name:"月亮伊布 VMAX #215",set:"Evolving Skies 蒼空烈流",art:"./images/cards/swsh7-215.png",note:"現代寶可夢卡王 Moonbreon！Raw 已逼近 $1,600，PSA 10 突破 $3,500+。"},
+  {cat:["30th"],usd:"$1,180",name:"月亮伊布 ex SIR #161",set:"Prismatic Evolutions",art:"./images/cards/sv8pt5-161.png",note:"被譽為 Sunbreon 的次世代神卡，發售以來持續霸榜 TCGplayer。"},
+  {cat:["pocket","30th"],usd:"$695",name:"泡泡夢幻 ex SIR #232",set:"Paldean Fates 帕底亞命運",art:"./images/cards/sv4pt5-232.png",note:"泡泡夢幻 Bubble Mew 異色神圖，近一年身價暴衝突破 $650–$740 USD！"},
+  {cat:["charizard","m7"],usd:"$865",name:"梵谷皮卡丘 #085",set:"SVP Black Star Promo",art:"https://images.pokemontcg.io/svp/85_hires.png",note:"阿姆斯特丹梵谷博物館聯名限定，Raw 穩居 $840–$900，PSA 10 破 $2,200！"}
+];
+function renderTCGCards(f="all"){
+  const list=f==="all"?HOT_TCG:HOT_TCG.filter(c=>c.cat.includes(f));
+  document.getElementById("tcgGrid").innerHTML=list.map(c=>`<div class="real-tcg-wrap"><div class="real-tcg-frame" onclick='openSimpleLightbox("${c.usd}","${c.name}","${c.set}","${c.art}",false)'><img src="${c.art}" alt="${c.name}" loading="lazy"/><div class="real-tcg-meta"><strong>${c.name}</strong><span>${c.usd}</span></div></div><p style="font-size:.78rem;color:var(--s60);background:#f8fafd;border:1px solid #e5ecf6;border-radius:12px;padding:.58rem .75rem">${c.note}</p></div>`).join("")
+}
+function filterTCG(c,b){b.parentElement.querySelectorAll(".f-pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderTCGCards(c)}
+
+// 4B. RESTORED POKEMON GK MUSEUM GALLERY
+let gkFilter="all";
+function renderGkGallery(){
+  const raw=Array.isArray(window.GK_DB)?window.GK_DB:[];
+  const sort=document.getElementById("gkSort")?.value||"default";
+  let list=gkFilter==="all"?[...raw]:raw.filter(g=>g.status===gkFilter);
+  if(sort==="desc")list.sort((a,b)=>b.priceTwd-a.priceTwd);
+  if(sort==="asc")list.sort((a,b)=>a.priceTwd-b.priceTwd);
+
+  const bar=document.getElementById("gkSummaryBar");
+  if(bar&&raw.length){
+    const totalTwd=raw.reduce((s,g)=>s+g.priceTwd,0);
+    const avail=raw.filter(g=>g.status==="available").length;
+    const pre=raw.filter(g=>g.status==="preorder").length;
+    bar.innerHTML=`<div class="gk-stat"><small>館藏總數</small><strong>${raw.length} 體</strong></div><div class="gk-stat"><small>現貨可收</small><strong>${avail} 體</strong></div><div class="gk-stat"><small>開放預購</small><strong>${pre} 體</strong></div><div class="gk-stat"><small>整套收藏總值</small><strong>NT$ ${totalTwd.toLocaleString()}</strong></div>`;
+  }
+
+  const grid=document.getElementById("gkGrid");
+  if(!grid)return;
+  grid.innerHTML=list.map(g=>{
+    const usd=(g.priceTwd/USD_TO_TWD).toFixed(0);
+    return `<article class="gk-card" onclick="openGkModal('${g.id}')"><div class="gk-img-wrap"><img src="${g.image}" alt="${g.title}" loading="lazy"/><span class="gk-badge ${g.status}">${g.statusLabel}</span><span class="gk-scale">${g.scale}</span></div><div class="gk-body"><span class="gk-studio">${g.studio}</span><h3 class="gk-name">${g.title}</h3><div class="gk-specs">${g.dimensions} ｜ ${g.weightKg} kg<br>${g.edition}</div><div class="gk-price-row"><span class="gk-price-twd">NT$ ${g.priceTwd.toLocaleString()}</span><span class="gk-price-usd">≈ $${Number(usd).toLocaleString()} USD</span></div><div class="gk-btn-row"><button type="button" class="gk-btn-detail" onclick="event.stopPropagation();openGkModal('${g.id}')">檢視詳情</button><button type="button" class="gk-btn-calc" onclick="event.stopPropagation();sendToCalculator(${usd})">🧮 帶入成本</button></div></div></article>`;
+  }).join("");
+}
+function filterGk(st,btn){
+  gkFilter=st;
+  btn.parentElement.querySelectorAll(".gk-pill").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  renderGkGallery();
+}
+function openGkModal(id){
+  const g=(window.GK_DB||[]).find(x=>x.id===id);
+  if(!g)return;
+  const usd=(g.priceTwd/USD_TO_TWD).toFixed(2);
+  document.getElementById("gkModalImg").src=g.image;
+  document.getElementById("gkModalStudio").textContent=g.studio+" ｜ 比例 "+g.scale;
+  const stEl=document.getElementById("gkModalStatus");
+  stEl.textContent=g.statusLabel;
+  stEl.style.background=g.status==="available"?"#dcfce7":g.status==="preorder"?"#fef3c7":"#e2e8f0";
+  stEl.style.color=g.status==="available"?"#166534":g.status==="preorder"?"#92400e":"#475569";
+  document.getElementById("gkModalTitle").textContent=g.title;
+  document.getElementById("gkModalSub").textContent=g.subtitle+" ｜ "+g.edition;
+  document.getElementById("gkModalTwd").textContent="NT$ "+g.priceTwd.toLocaleString();
+  document.getElementById("gkModalUsd").textContent="≈ $"+Number(usd).toLocaleString()+" USD";
+  document.getElementById("gkModalSpecs").innerHTML=`<div class="gk-spec-item"><small>尺寸重量</small><strong>${g.dimensions} (${g.weightKg}kg)</strong></div><div class="gk-spec-item"><small>燈效機構</small><strong>${g.lighting}</strong></div><div class="gk-spec-item" style="grid-column:1/-1"><small>材質工藝</small><strong>${g.materials}</strong></div>`;
+  document.getElementById("gkModalDesc").textContent=g.description;
+  document.getElementById("gkModalAcc").innerHTML=(g.accessories||[]).map(a=>`<li>${a}</li>`).join("");
+  document.getElementById("gkModalCalcBtn").onclick=()=>{closeModal("gkDetailModal");sendToCalculator(Number(usd));};
+  document.getElementById("gkDetailModal").classList.add("open");
+}
+
+const TW_EVENTS=[
+  {type:"online",st:"live",tag:"🔴 今日進行中",title:"《Pokémon GO》冬日假期 2026 ＆ 12/26 鈴鐺響孵化日",tw:"2026/12/22 10:00 ～ 12/28 20:00｜今日 12/26 11:00-17:00 鈴鐺響孵化日",desc:"異色小炭仔首登場、假日服飾蔓藤怪/土王亮相，超級冰鬼護解鎖「超級頂尖級」與「冰凍光束＋」。",loc:"🌐 線上《Pokémon GO》（12/29 10:00 接續新年 2027 活動）",img:`${BASE}/other/home/433.png`},
+  {type:"online",st:"live",tag:"🔴 進行中（至12/31）",title:"《Pokémon TCG Pocket》銀海傳說（C2）＆ 跨年限定對戰",tw:"12/16 已上線｜勳章任務 12/20～12/31｜限定對戰 2027/01/01～01/15",desc:"洛奇亞 ex 與雙屬性超級妖火紅狐 ex 領軍！免費送 3 款租用牌組至 1/28，打對戰領沙漏。",loc:"🌐 線上《Pokémon TCG Pocket》手機遊戲內",img:`${BASE}/other/home/249.png`},
+  {type:"offline",st:"live",tag:"🔴 進行中（今日需整理券）",title:"Pokémon Center TAIPEI「與你一起 Holiday！」＆ 30 週年新品",tw:"2026/12/05(六) ～ 2027/01/03(日)（台灣時間）",desc:"30 週年卡套、展示框與對戰桌墊販售中；消費滿 NT$1,500 贈聖誕禮卡 4 入組。",loc:"📍 台北信義新天地 A11 3F（12/26、27 上午 10:00-10:45 發放整理券）",img:`${BASE}/other/home/25.png`},
+  {type:"offline",st:"live",tag:"🔴 全台跨年巡迴中",title:"《寶可夢》30 週年主題快閃店 — 北中南多站登場",tw:"林口三井至 12/27｜板橋大遠百至 1/4｜高雄夢時代至 1/11｜台南西門至 2/22",desc:"新竹 SOGO(至1/14)、台中中友(至1/18)同步展開，滿 NT$800 贈初期夥伴紀念大圖卡。",loc:"📍 新北／林口／新竹／台中／台南／高雄百貨商場",img:`${BASE}/other/home/4.png`},
+  {type:"online",st:"soon",tag:"📅 12/29 即將開跑",title:"《Pokémon GO》新年 2027 跨年慶祝活動",tw:"2026/12/29（二）10:00 ～ 2027/01/04（一）20:00（台灣時間）",desc:"派對禮帽皮卡丘登場，異色凱西、長尾怪手、球球海獅機率提升，開放三選一限時調查。",loc:"🌐 線上全球同步（《Pokémon GO》遊戲內）",img:`${BASE}/other/home/25.png`}
+];
+function renderEvents(f="all"){
+  let list=TW_EVENTS;if(f==="online"||f==="offline")list=TW_EVENTS.filter(e=>e.type===f);else if(f==="live")list=TW_EVENTS.filter(e=>e.st==="live");
+  document.getElementById("eventsGrid").innerHTML=list.map(e=>`<article class="ev-card"><div style="display:flex;justify-content:space-between;gap:.6rem"><div><div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.35rem"><span style="font-size:.7rem;font-weight:800;padding:.16rem .55rem;border-radius:999px;background:${e.type==="online"?"#e3f2fd":"#fff0e6"};color:${e.type==="online"?"#1565c0":"#d84315"}">${e.type==="online"?"🌐 線上":"📍 台灣線下"}</span><span style="font-size:.7rem;font-weight:800;padding:.16rem .55rem;border-radius:999px;background:${e.st==="live"?"#dcfce7":"#fef3c7"};color:${e.st==="live"?"#15803d":"#b45309"}">${e.tag}</span></div><h3 style="font-size:.98rem;font-weight:900;line-height:1.3">${e.title}</h3></div><img src="${e.img}" style="width:48px;height:48px;object-fit:contain" onerror="this.src='${BASE}/other/official-artwork/4.png'"/></div><div style="background:#eef3fb;font-size:.74rem;font-weight:800;padding:.3rem .6rem;border-radius:8px">🕒 台灣時間：${e.tw}</div><p style="font-size:.81rem;color:var(--s60)">${e.desc}</p><div style="font-size:.74rem;font-weight:700;border-top:1px dashed #dce4f0;padding-top:.45rem">${e.loc}</div></article>`).join("")
+}
+function filterEvents(t,b){b.parentElement.querySelectorAll(".f-pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderEvents(t)}
+function startTaiwanClock(){const el=document.getElementById("twClock");const u=()=>{el.textContent="🇹🇼 "+new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())+" (UTC+8)"};u();setInterval(u,1000)}
+
+// 5. POKEDEX CORE + QUIZ
+const POKEMON_DB={
+  "0001":{key:"0001",no:"No.0001",name:"妙蛙種子",jp:"フシギダネ",en:"Bulbasaur",types:["草","毒"],theme:"grass",h:"0.7m",w:"6.9kg",g:"♂ / ♀",cat:"種子寶可夢",artId:1,dream:true,cls:true,ab:[{n:"茂盛",d:"ＨＰ減少時，草屬性招式威力提高。"}],lores:[{v:"經典圖鑑",t:"從出生時開始背上就有一顆植物的種子。種子會隨著身體一起長大。"}],stats:[45,49,49,65,65,45]},
+  "0002":{key:"0002",no:"No.0002",name:"妙蛙草",jp:"フシギソウ",en:"Ivysaur",types:["草","毒"],theme:"grass",h:"1.0m",w:"13.0kg",g:"♂ / ♀",cat:"種子寶可夢",artId:2,dream:true,cls:true,ab:[{n:"茂盛",d:"ＨＰ減少時，草屬性招式威力提高。"}],lores:[{v:"經典圖鑑",t:"當背上的花苞長大到快要開花的程度時，似乎會散發出甜美的香氣。"}],stats:[60,62,63,80,80,60]},
+  "0003":{key:"0003",no:"No.0003",name:"妙蛙花",jp:"フシギバナ",en:"Venusaur",types:["草","毒"],theme:"grass",h:"2.0m",w:"100.0kg",g:"♂ / ♀",cat:"種子寶可夢",artId:3,dream:true,cls:true,ab:[{n:"茂盛",d:"ＨＰ減少時，草屬性招式威力提高。"}],lores:[{v:"經典圖鑑",t:"充沛的太陽光線會讓牠背上的花朵綻放鮮豔的色彩。"}],stats:[80,82,83,100,100,80]},
+  "0004":{key:"0004",no:"No.0004",name:"小火龍",jp:"ヒトカゲ",en:"Charmander",types:["火"],theme:"fire",h:"0.6m",w:"8.5kg",g:"♂ / ♀",cat:"蜥蜴寶可夢",artId:4,dream:true,cls:true,ab:[{n:"猛火",d:"ＨＰ減少時，火屬性的招式威力會提高。"},{n:"太陽之力(隱藏)",d:"晴朗天氣時特攻提高，但每回合減少ＨＰ。"}],lores:[{v:"官方圖鑑",t:"尾巴上燃燒的火焰是小火龍生命力的象徵。在牠沒有活力時，火勢會變弱。"},{v:"紅/綠經典",t:"天生喜歡熱的東西。據說當牠被雨淋濕時，尾巴的尖端會冒出白煙。"},{v:"動畫印象",t:"即使在安靜的地方仔細傾聽，也能聽到牠尾巴尖端發出的劈啪燃燒聲。"}],stats:[39,52,43,60,50,65]},
+  "0005":{key:"0005",no:"No.0005",name:"火恐龍",jp:"リザード",en:"Charmeleon",types:["火"],theme:"fire",h:"1.1m",w:"19.0kg",g:"♂ / ♀",cat:"火焰寶可夢",artId:5,dream:true,cls:true,ab:[{n:"猛火",d:"ＨＰ減少時，火屬性招式威力提高。"}],lores:[{v:"官方圖鑑",t:"當揮動燃燒著的尾巴時，周圍的溫度會不斷上升，讓對手陷入痛苦。"}],stats:[58,64,58,80,65,80]},
+  "0006":{key:"0006",no:"No.0006",name:"噴火龍",jp:"リザードン",en:"Charizard",types:["火","飛行"],theme:"fire",h:"1.7m",w:"90.5kg",g:"♂ / ♀",cat:"火焰寶可夢",artId:6,dream:true,cls:true,ab:[{n:"猛火",d:"ＨＰ減少時，火屬性招式威力提高。"}],lores:[{v:"官方圖鑑",t:"當噴火龍憤怒至極時，尾巴前端就會燃起藍白色的火焰。"}],stats:[78,84,78,109,85,100]},
+  "0006X":{key:"0006X",no:"No.0006",name:"超級噴火龍Ｘ",jp:"メガリザードンX",en:"Mega Charizard X",types:["火","龍"],theme:"dragon",h:"1.7m",w:"110.5kg",g:"♂ / ♀",cat:"火焰寶可夢",artId:10034,dream:false,cls:false,ab:[{n:"硬爪",d:"接觸到對手的招式威力會提高。"}],lores:[{v:"官方圖鑑",t:"會在空中四處飛翔尋找強大的對手，全身燃起青藍色高溫火焰。"}],stats:[78,130,111,130,85,100]},
+  "0006Y":{key:"0006Y",no:"No.0006",name:"超級噴火龍Ｙ",jp:"メガリザードンY",en:"Mega Charizard Y",types:["火","飛行"],theme:"fire",h:"1.7m",w:"100.5kg",g:"♂ / ♀",cat:"火焰寶可夢",artId:10035,dream:false,cls:false,ab:[{n:"日照",d:"出場時，會將天氣變為晴朗。"}],lores:[{v:"官方圖鑑",t:"透過超級進化獲得了驚人的飛行能力，飛行的高度甚至能超過噴射機。"}],stats:[78,104,78,159,115,100]},
+  "0006G":{key:"0006G",no:"No.0006",name:"超極巨化 噴火龍",jp:"キョダイマックス リザードン",en:"Gigantamax Charizard",types:["火","飛行"],theme:"fire",h:"28m+",w:"999.99kg",g:"♂ / ♀",cat:"火焰寶可夢",artId:10196,dream:false,cls:false,ab:[{n:"猛火",d:"ＨＰ減少時，火屬性招式威力提高。"}],lores:[{v:"官方圖鑑",t:"超極巨化之力讓噴火龍獲得了熊熊燃燒的火焰翅膀。"}],stats:[78,84,78,109,85,100]},
+  "0007":{key:"0007",no:"No.0007",name:"傑尼龜",jp:"ゼニガメ",en:"Squirtle",types:["水"],theme:"water",h:"0.5m",w:"9.0kg",g:"♂ / ♀",cat:"小龜寶可夢",artId:7,dream:true,cls:true,ab:[{n:"激流",d:"ＨＰ減少時，水屬性招式威力提高。"}],lores:[{v:"經典圖鑑",t:"遇到危險時會把四肢縮進甲殼裡保護自己，同時從嘴裡噴出強力水柱。"}],stats:[44,48,65,50,64,43]},
+  "0008":{key:"0008",no:"No.0008",name:"卡咪龜",jp:"カメール",en:"Wartortle",types:["水"],theme:"water",h:"1.0m",w:"22.5kg",g:"♂ / ♀",cat:"龜寶可夢",artId:8,dream:true,cls:true,ab:[{n:"激流",d:"ＨＰ減少時，水屬性招式威力提高。"}],lores:[{v:"經典圖鑑",t:"毛茸茸的長尾巴是長壽的象徵。"}],stats:[59,63,80,65,80,58]},
+  "0009":{key:"0009",no:"No.0009",name:"水箭龜",jp:"カメックス",en:"Blastoise",types:["水"],theme:"water",h:"1.6m",w:"85.5kg",g:"♂ / ♀",cat:"甲殼寶可夢",artId:9,dream:true,cls:true,ab:[{n:"激流",d:"ＨＰ減少時，水屬性招式威力提高。"}],lores:[{v:"經典圖鑑",t:"甲殼上搭載著兩門高壓水砲，能精準擊中50公尺外的空罐。"}],stats:[79,83,100,85,105,78]}
+};
+const ORDER=["0001","0002","0003","0004","0005","0006","0007","0008","0009"],SLBL=["HP","攻擊","防禦","特攻","特防","速度"];
+let currentKey="0004",isShiny=false,artStyle="official",isBack=false;
+
+function getSp(p,st,sh,bk){
+  const id=p.artId;
+  if(st==="official")return `${BASE}/other/official-artwork/${sh?"shiny/":""}${id}.png`;
+  if(st==="home")return `${BASE}/other/home/${sh?"shiny/":""}${id}.png`;
+  if(st==="dream")return p.dream?`${BASE}/other/dream-world/${id}.svg`:`${BASE}/other/official-artwork/${id}.png`;
+  if(st==="showdown")return `${BASE}/other/showdown/${bk?"back/":""}${sh?"shiny/":""}${id}.gif`;
+  if(st==="gen5")return p.cls?`${BASE}/versions/generation-v/black-white/animated/${bk?"back/":""}${sh?"shiny/":""}${id}.gif`:`${BASE}/other/showdown/${sh?"shiny/":""}${id}.gif`;
+  return `${BASE}/other/official-artwork/${id}.png`;
+}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),2400)}
+function updateHeroImg(){
+  const p=POKEMON_DB[currentKey],img=document.getElementById("pokemonImg"),bb=document.getElementById("backViewBtn");
+  const ok=artStyle==="showdown"||(artStyle==="gen5"&&p.cls);
+  bb.style.display=ok?"inline-flex":"none";if(!ok)isBack=false;bb.classList.toggle("active",isBack);
+  document.getElementById("dreamTabBtn").style.display=p.dream?"inline-block":"none";
+  document.getElementById("gen5TabBtn").style.display=p.cls?"inline-block":"none";
+  if((artStyle==="dream"&&!p.dream)||(artStyle==="gen5"&&!p.cls)){artStyle="official";document.querySelectorAll(".s-tab").forEach((t,i)=>t.classList.toggle("active",i===0))}
+  img.classList.toggle("pix",artStyle==="gen5");
+  img.onerror=function(){this.onerror=null;this.src=`${BASE}/other/official-artwork/${p.artId}.png`};
+  img.src=getSp(p,artStyle,isShiny,isBack)
+}
+function setArtStyle(s,b){artStyle=s;document.querySelectorAll(".s-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");updateHeroImg()}
+function toggleBackView(){isBack=!isBack;updateHeroImg()}
+function toggleShiny(){isShiny=!isShiny;const b=document.getElementById("shinyBtn");b.classList.toggle("active",isShiny);b.textContent=isShiny?"✨ 異色 ON":"✨ 異色型態";updateHeroImg();renderGallery()}
+
+function loadPokemonByKey(k){
+  const p=POKEMON_DB[k];if(!p)return;currentKey=k;
+  const st=document.getElementById("visualStage");st.className="stage";if(p.theme!=="fire")st.classList.add("t-"+p.theme);
+  setPTheme(p.theme);
+  document.getElementById("flameMeterBox").style.display=["0004","0005","0006","0006X","0006Y","0006G"].includes(k)?"block":"none";
+  document.getElementById("bgNumber").textContent=p.no;document.getElementById("pokeNo").textContent=p.no;
+  document.getElementById("pokeForeign").textContent=`日文：${p.jp} / 英文：${p.en}`;document.getElementById("pokeName").textContent=p.name;
+  updateHeroImg();
+  document.getElementById("typeBadges").innerHTML=p.types.map(t=>`<span class="t-badge t-${t}">${t}</span>`).join("");
+  document.getElementById("loreTabs").innerHTML=p.lores.map((l,i)=>`<button class="l-tab ${i===0?"active":""}" onclick="selectLore(${i})">${l.v}</button>`).join("");
+  document.getElementById("loreText").textContent=p.lores[0].t;
+  document.getElementById("pokeHeight").textContent=p.h;document.getElementById("pokeWeight").textContent=p.w;document.getElementById("pokeGender").textContent=p.g;document.getElementById("pokeCategory").textContent=p.cat;
+  document.getElementById("abilityPills").innerHTML=p.ab.map((a,i)=>`<span class="ab-pill" onclick="showAb(${i})">${a.n} ?</span>`).join("");showAb(0);
+  renderStats(p.stats);renderGallery();renderEvo();renderMini();updatePager()
+}
+function selectLore(i){const p=POKEMON_DB[currentKey];document.querySelectorAll(".l-tab").forEach((e,idx)=>e.classList.toggle("active",idx===i));document.getElementById("loreText").textContent=p.lores[i].t}
+function showAb(i){const a=POKEMON_DB[currentKey].ab[i]||POKEMON_DB[currentKey].ab[0];document.getElementById("abilityDescBox").textContent=`【${a.n}】${a.d}`}
+function renderGallery(){
+  const p=POKEMON_DB[currentKey],id=p.artId;
+  document.getElementById("galleryTitle").textContent=`${p.name} 跨世代圖像典藏館（1996 → 現代）`;
+  let arr=[
+    {e:"OFFICIAL",t:"官方標準立繪",s:"現代圖鑑視覺",u:`${BASE}/other/official-artwork/${isShiny?"shiny/":""}${id}.png`,px:false},
+    {e:"HOME 3D",t:"HOME 3D 高畫質",s:"Switch 立體模型",u:`${BASE}/other/home/${isShiny?"shiny/":""}${id}.png`,px:false},
+    {e:"3D FRONT",t:"3D 戰鬥正面",s:"待機呼吸 GIF",u:`${BASE}/other/showdown/${isShiny?"shiny/":""}${id}.gif`,px:false},
+    {e:"3D BACK",t:"3D 戰鬥背面",s:"實戰背面姿態",u:`${BASE}/other/showdown/back/${isShiny?"shiny/":""}${id}.gif`,px:false}
+  ];
+  if(p.dream)arr.splice(2,0,{e:"DREAM WORLD",t:"夢境世界插畫",s:"向量繪本風 SVG",u:`${BASE}/other/dream-world/${id}.svg`,px:false});
+  if(p.cls)arr=arr.concat([
+    {e:"1996 GEN 1",t:"紅／藍版像素",s:"Game Boy 原祖",u:`${BASE}/versions/generation-i/red-blue/transparent/${id}.png`,px:true},
+    {e:"2000 CRYSTAL",t:"水晶版動態",s:"初代會動像素",u:`${BASE}/versions/generation-ii/crystal/animated/${id}.gif`,px:true},
+    {e:"2004 FRLG",t:"火紅／葉綠",s:"GBA 關都重製",u:`${BASE}/versions/generation-iii/firered-leafgreen/${id}.png`,px:true},
+    {e:"2010 GEN 5",t:"黑／白版動態",s:"2D 點陣動畫巔峰",u:`${BASE}/versions/generation-v/black-white/animated/${isShiny?"shiny/":""}${id}.gif`,px:true}
+  ]);
+  document.getElementById("galleryGrid").innerHTML=arr.map(i=>`<div class="gal-card" onclick='openSimpleLightbox("${i.e}","${p.name} — ${i.t}","${i.s}","${i.u}",${i.px})'><div style="height:98px;display:flex;align-items:center;justify-content:center;margin-bottom:.45rem"><img src="${i.u}" class="${i.px?"pix":""}" onerror="this.src='${BASE}/other/official-artwork/${id}.png'"/></div><span style="font-family:'Orbitron';font-size:.64rem;font-weight:800;color:var(--fire-d);background:var(--fire-s);padding:.12rem .48rem;border-radius:999px">${i.e}</span><div style="font-weight:800;font-size:.86rem;margin-top:.2rem">${i.t}</div><div style="font-size:.7rem;color:var(--s60)">${i.s}</div></div>`).join("")
+}
+function openSimpleLightbox(e,t,d,u,px){
+  const img=document.getElementById("modalImg");img.src=u;img.style.imageRendering=px?"pixelated":"auto";
+  document.getElementById("modalEra").textContent=e;document.getElementById("modalTitle").textContent=t;document.getElementById("modalDesc").textContent=d;
+  document.getElementById("modalTrendBox").style.display="none";document.getElementById("detailModal").classList.add("open")
+}
+function openCurrentHeroLightbox(){const p=POKEMON_DB[currentKey];openSimpleLightbox(artStyle.toUpperCase(),`${p.name} 主舞台圖像`,isShiny?"異色閃耀型態":"標準型態",getSp(p,artStyle,isShiny,isBack),artStyle==="gen5")}
+function closeModal(id,e){if(!e||e.target.id===id||e.target.classList.contains("m-cls"))document.getElementById(id).classList.remove("open")}
+function renderStats(st){
+  let h="",tot=0;
+  st.forEach((v,i)=>{tot+=v;const n=Math.min(15,Math.max(1,Math.round((v/165)*15)));let s="";for(let j=0;j<15;j++)s+=`<div class="st-seg ${j<n?"on":""}"></div>`;h+=`<div class="st-row"><span>${SLBL[i]}</span><span style="font-family:'Orbitron';color:var(--fire-d);text-align:right">${v}</span><div class="st-segs">${s}</div></div>`});
+  document.getElementById("statBarsContainer").innerHTML=h;document.getElementById("bstValue").textContent=tot;
+  const svg=document.getElementById("radarSvg"),cx=140,cy=130,r=84,pt=(i,rad)=>[cx+rad*Math.cos(Math.PI*2*i/6-Math.PI/2),cy+rad*Math.sin(Math.PI*2*i/6-Math.PI/2)];
+  let g="",ax="",lb="";[.33,.66,1].forEach(sc=>g+=`<polygon points="${SLBL.map((_,i)=>pt(i,r*sc).join(",")).join(" ")}" fill="none" stroke="#d5deec" stroke-width="1.2"/>`);
+  SLBL.forEach((l,i)=>{const[x,y]=pt(i,r),[lx,ly]=pt(i,r+20);ax+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d5deec"/>`;lb+=`<text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#252e42">${l} ${st[i]}</text>`});
+  svg.innerHTML=`${g}${ax}<polygon points="${st.map((v,i)=>pt(i,Math.min(r,(v/165)*r)).join(",")).join(" ")}" fill="rgba(255,87,34,.28)" stroke="#ff5722" stroke-width="2.5"/>${lb}`
+}
+function renderEvo(){
+  const mk=k=>{const i=POKEMON_DB[k];return `<div class="evo-c ${currentKey===k?"cur":""}" onclick="loadPokemonByKey('${k}');scrollTop()"><div style="display:flex;justify-content:center;align-items:center;gap:.3rem;margin-bottom:.35rem"><img src="${BASE}/other/official-artwork/${isShiny?"shiny/":""}${i.artId}.png" style="width:95px;height:95px;object-fit:contain"/><img src="${BASE}/other/showdown/${isShiny?"shiny/":""}${i.artId}.gif" style="width:42px;height:42px;object-fit:contain" onerror="this.style.display='none'"/></div><div style="font-family:'Orbitron';font-size:.7rem;color:var(--s60);font-weight:800">${i.no}</div><div style="font-weight:900;margin:.1rem 0 .25rem">${i.name}</div><div class="badges" style="justify-content:center">${i.types.map(t=>`<span class="t-badge t-${t}" style="font-size:.72rem;padding:.15rem .55rem">${t}</span>`).join("")}</div></div>`};
+  document.getElementById("evoChain").innerHTML=`${mk("0004")}<div class="evo-arrow"><span class="arrow-icon">➔</span><span>Lv.16 進化</span></div>${mk("0005")}<div class="evo-arrow"><span class="arrow-icon">➔</span><span>Lv.36 進化</span></div>${mk("0006")}`;
+  document.getElementById("formsRow").innerHTML=["0006X","0006Y","0006G"].map(mk).join("")
+}
+function renderMini(){
+  document.getElementById("miniDexGrid").innerHTML=ORDER.map(k=>{const i=POKEMON_DB[k];return `<div class="mini-it ${currentKey===k?"active":""}" onclick="loadPokemonByKey('${k}');scrollTop()"><img src="${BASE}/other/home/${i.artId}.png" onerror="this.src='${BASE}/other/official-artwork/${i.artId}.png'"/><div style="font-family:'Orbitron';font-size:.7rem;color:var(--s60);font-weight:800">${i.no}</div><div style="font-weight:800;font-size:.94rem;margin:.1rem 0 .25rem">${i.name}</div><div class="badges" style="justify-content:center">${i.types.map(t=>`<span class="t-badge t-${t}" style="font-size:.66rem;padding:.12rem .48rem">${t}</span>`).join("")}</div></div>`}).join("")
+}
+function updatePager(){
+  const bk=currentKey.startsWith("0006")?"0006":currentKey,idx=ORDER.indexOf(bk),p=POKEMON_DB[ORDER[(idx-1+ORDER.length)%ORDER.length]],n=POKEMON_DB[ORDER[(idx+1)%ORDER.length]];
+  document.getElementById("prevNo").textContent=p.no;document.getElementById("prevName").textContent=p.name;document.getElementById("prevThumb").src=`${BASE}/${p.artId}.png`;
+  document.getElementById("nextNo").textContent=n.no;document.getElementById("nextName").textContent=n.name;document.getElementById("nextThumb").src=`${BASE}/${n.artId}.png`
+}
+function navigateNeighbor(d){const bk=currentKey.startsWith("0006")?"0006":currentKey;loadPokemonByKey(ORDER[(ORDER.indexOf(bk)+d+ORDER.length)%ORDER.length])}
+function scrollTop(){document.getElementById("pokedex-main").scrollIntoView({behavior:"smooth"})}
+function setFlameMood(m,b){
+  document.querySelectorAll(".f-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  const t=document.getElementById("flameStatusTag"),c=document.getElementById("flameCaption"),im=document.getElementById("pokemonImg");
+  if(m==="normal"){t.textContent="元氣滿滿";c.textContent="尾巴上的火焰穩定燃燒著，代表小火龍現在身體健康、活力充沛！";im.style.filter="drop-shadow(0 18px 24px rgba(24,30,44,.22))";autoSceneHint("explore")}
+  else if(m==="battle"){t.textContent="猛火狀態 🔥";c.textContent="戰意高昂！自動切換熱血戰鬥節奏！";im.style.filter="drop-shadow(0 0 28px rgba(255,77,26,.8))";autoSceneHint("battle")}
+  else if(m==="weak"){t.textContent="火勢微弱";c.textContent="沒有活力時火勢變弱，切換柔和治癒音樂休息一下吧。";im.style.filter="grayscale(.28) brightness(.9)";autoSceneHint("center")}
+  else{t.textContent="尖端冒白煙";c.textContent="被雨淋濕時尾巴尖端會冒出白煙！";im.style.filter="drop-shadow(0 14px 22px rgba(45,156,219,.45))";autoSceneHint("center")}
+}
+function playPokemonCry(){const p=POKEMON_DB[currentKey];const a=new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${p.artId}.ogg`);a.volume=.45;a.play().then(()=>showToast("🔊 播放 "+p.name+" 叫聲")).catch(()=>showToast("🔊 播放 "+p.name+" 叫聲"))}
+function handleSearch(e){e.preventDefault();const r=document.getElementById("searchInput").value.trim().toLowerCase();if(!r)return;const f=Object.values(POKEMON_DB).find(p=>p.key.toLowerCase()===r||p.no.toLowerCase().includes(r)||p.name.includes(r)||p.en.toLowerCase().includes(r));if(f){loadPokemonByKey(f.key);scrollTop();showToast("已載入 "+f.no+" "+f.name)}else showToast("找不到符合的寶可夢（收錄 No.0001~0009）")}
+
+// QUIZ
+const QUIZ_DATA=[
+  {q:"根據官方圖鑑記載，小火龍尾巴上燃燒的火焰代表什麼意義？",opts:["今天吃下的樹果數量","小火龍生命力的象徵","目前擁有的經驗值","周邊空氣濕度"],ans:1,exp:"答對了！「尾巴上燃燒的火焰是小火龍生命力的象徵。在牠沒有活力時，火勢會變弱。」"},
+  {q:"小火龍在圖鑑中的「分類」名稱是什麼？",opts:["火焰寶可夢","小龍寶可夢","蜥蜴寶可夢","火種寶可夢"],ans:2,exp:"正確！小火龍是「蜥蜴寶可夢」，進化成火恐龍與噴火龍後才改為「火焰寶可夢」。"},
+  {q:"小火龍要達到幾級才能第一次進化成「火恐龍」？",opts:["Lv.12","Lv.14","Lv.16","Lv.18"],ans:2,exp:"沒錯！小火龍在 Lv.16 進化成火恐龍，並在 Lv.36 進化成噴火龍。"},
+  {q:"小火龍（No.0004）的官方圖鑑身高與體重分別是多少？",opts:["0.6m / 8.5kg","0.8m / 12.0kg","0.5m / 9.0kg","1.1m / 19.0kg"],ans:0,exp:"正確！小火龍身高 0.6m、體重 8.5kg。"},
+  {q:"從美國進口卡牌到台灣時，單筆包裹超過台幣多少元門檻通常會涉及關稅與營業稅？",opts:["NT$ 500","NT$ 1,000","NT$ 2,000","NT$ 10,000"],ans:2,exp:"答對了！台灣跨境網購完稅價格超過 NT$2,000 門檻即會涉及關稅與 5% 營業稅。"},
+  {q:"本經管專題平台為了防範二手卡牌交易的假卡與詐騙風險，導入了什麼核心流程？",opts:["私下匯款先寄貨","Escrow 第三方資金託管＋三重物理驗卡","禁止高價卡交易","僅限現金面交"],ans:1,exp:"完全正確！透過 Escrow 資金託管與驗卡中心，可大幅提升雙邊交易信任度。"}
+];
+let qIdx=0,qOk=0,qTot=0;
+function renderQuiz(){
+  const d=QUIZ_DATA[qIdx];
+  document.getElementById("quizQuestion").textContent=`Q${qIdx+1}. ${d.q}`;
+  document.getElementById("quizFeedbackText").textContent="選出正確答案來挑戰你的寶可夢與經管知識吧！";
+  document.getElementById("quizOptions").innerHTML=d.opts.map((o,i)=>`<button class="q-opt" onclick="ansQuiz(${i},this)">${o}</button>`).join("")
+}
+function ansQuiz(i,b){
+  autoSceneHint("battle");
+  const d=QUIZ_DATA[qIdx],bs=document.querySelectorAll(".q-opt");bs.forEach(x=>x.disabled=true);qTot++;
+  if(i===d.ans){qOk++;b.classList.add("ok");document.getElementById("quizFeedbackText").textContent=d.exp}
+  else{b.classList.add("no");bs[d.ans].classList.add("ok");document.getElementById("quizFeedbackText").textContent="差一點！"+d.exp}
+  document.getElementById("quizScorePill").textContent=`得分：${qOk} / ${qTot}`
+}
+function nextQuiz(){qIdx=(qIdx+1)%QUIZ_DATA.length;renderQuiz()}
+
+let pColor="rgba(255,95,31,.55)";
+function setPTheme(t){pColor=t==="grass"?"rgba(72,184,92,.45)":t==="water"?"rgba(45,156,219,.45)":t==="dragon"?"rgba(90,103,216,.48)":"rgba(255,95,31,.55)"}
+(function initP(){
+  const c=document.getElementById("pCanvas"),x=c.getContext("2d"),ps=[];
+  function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight}window.addEventListener("resize",rs);rs();
+  for(let i=0;i<24;i++)ps.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*3.8+1.6,vy:-(Math.random()*.7+.3),vx:(Math.random()-.5)*.4,a:Math.random()*.65+.2});
+  function an(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;if(p.y<-10){p.y=c.height+10;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle=pColor;x.globalAlpha=p.a;x.fill()});x.globalAlpha=1;requestAnimationFrame(an)}an()
+})();
+
+loadPokemonByKey("0004");calcLandedCost();calcPsaRoi();calcRevenue();renderTradeGrid();renderTCGCards("all");renderGkGallery();renderEvents("all");startTaiwanClock();renderQuiz();
+</script>
+</body>
 </html>

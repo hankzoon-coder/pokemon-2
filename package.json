@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "node --check js/pokemon-data.js && node --check js/type-chart.js && node --check js/app.js"
+    "lint": "node --check js/bgm-studio.js && node --check js/poketrade-game.js && node --check js/pokemon-data.js && node --check js/gk-data.js && node --check js/market-data.js && node --check js/type-chart.js && node --check js/bgm-player.js && node --check js/legends-game.js && node --check js/app.js"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
